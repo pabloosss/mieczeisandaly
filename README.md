@@ -2,7 +2,7 @@
 
 Robocza nazwa projektu. Tworzymy własną grę o walkach na arenie. Chcemy, by po sylwetce rywala można było odgadnąć, w co inwestował punkty, nawet gdy ma na sobie zbroję.
 
-**Pierwszy działający element to [kreator gladiatora](kreator/index.html).** Na tym etapie można tworzyć i zapisywać postacie. Walka i wyposażenie pozostają w planie.
+**Pierwszy działający element to [kreator gladiatora](kreator/index.html).** Można tworzyć i zapisywać postacie oraz przymierzyć zbroję. Walka i ekwipunek gracza pozostają w planie.
 
 ## Uruchomienie
 
@@ -13,13 +13,19 @@ Otwórz lokalnie `kreator/index.html` w aktualnej przeglądarce z włączonym Ja
 ## Sterowanie
 
 1. Wpisz imię w pustym polu pod gladiatorem. Przy starcie i po wybraniu **Nowa postać** widzisz łysego gladiatora z neutralną miną, bez zarostu i dodatków.
-2. Wybierz kolor skóry, fryzurę, zarost, minę, dodatek i kolor przepaski. Kolor włosów i kolor zarostu ustawiasz osobno.
+2. Wybierz kolor skóry, fryzurę, zarost, minę, dodatek i kolor przepaski. Kolor włosów i kolor zarostu ustawiasz osobno. Kliknij nazwę między strzałkami, żeby porównać warianty na swojej postaci. Lupa przy imieniu przybliża twarz.
 3. Rozdaj 12 wolnych punktów między siłę, zręczność i żywotność. Każda cecha zaczyna od zera. Przyciski **+** i **−** zmieniają ją o jeden punkt. Strzałka przy liczniku cofa cały podział. Sześciokąt pokazuje wynik na bieżąco.
-4. Kliknij **Zapisz postać**. W **Moich postaciach** możesz wczytać lub usunąć zapis i zacząć nową postać. Po wczytaniu możesz zaktualizować zapis albo zachować kopię.
+4. Kliknij ikonę napierśnika przy imieniu i zmień atrybuty. Pancerz dopasowuje się do sylwetki. To przymiarka, którą możesz wyłączyć tym samym przyciskiem.
+5. Użyj **Cofnij** lub strzałki w prawo, żeby cofnąć albo ponowić ostatnią zmianę. Działają też **Ctrl+Z** i **Ctrl+Y**. W polu imienia tymi skrótami steruje przeglądarka.
+6. Kliknij **Zapisz postać**. W **Moich postaciach** możesz wczytać lub usunąć zapis i zacząć nową postać. Po wczytaniu możesz zaktualizować zapis albo zachować kopię.
 
-Na telefonie przełączaj się między zakładkami **Wygląd** i **Atrybuty**. Zapisy z poprzedniej wersji kreatora pozostają dostępne.
+Na telefonie przełączaj się między zakładkami **Wygląd** i **Atrybuty**. Przycisk zapisu jest pod atrybutami. Zapisy z poprzedniej wersji kreatora pozostają dostępne.
 
 Zapisy są lokalne. Wracaj do tego samego pliku w tej samej przeglądarce i profilu. Przeniesienie pliku, wyczyszczenie danych przeglądarki lub tryb prywatny mogą spowodować utratę dostępu do zapisów.
+
+## Sprawdzenie po zmianach
+
+Przy zainstalowanych Node.js, pakiecie `playwright` i jego przeglądarce Chromium uruchom `node tests/kreator.cjs`. Aby sprawdzić wersję jednoplikową, podaj jej ścieżkę jako argument, np. `node tests/kreator.cjs Kreator_gladiatora.html`. Test uruchamia osobny profil i sprawdza ręczny wybór wyglądu, historię zmian, podział punktów, przymiarkę, widok mobilny i zapis postaci. Do samej gry te narzędzia są zbędne.
 
 ## Gdzie zacząć
 

@@ -19,10 +19,10 @@ const clothColors = [
   ['Grafit','#47444d','#322f39','#231f2b'],['Kość słoniowa','#fff0c1','#e6c590','#a07343']
 ];
 const choices = {
-  style:['Fryzura',['Łysy','Burza loków','Koczek','Kucyk','Zakola','Irokez','Na grzybka']],
-  beard:['Zarost',['Brak','Warkocze','Bródka','Wąsy','Kozia bródka','Pełna broda']],
-  mood:['Mina',['Pewna siebie','Zadziorna','Znudzona','Wściekła','Wesoła','Neutralna']],
-  detail:['Dodatek',['Brak','Piegi','Kolczyk','Plaster','Blizna']]
+  style:['Fryzura',['Łysy','Burza loków','Koczek','Kucyk','Zakola','Irokez','Na grzybka','Wicher','Dwa koczki']],
+  beard:['Zarost',['Brak','Warkocze','Bródka','Wąsy','Kozia bródka','Pełna broda','Bokobrody','Podkręcone wąsy']],
+  mood:['Mina',['Pewna siebie','Zadziorna','Znudzona','Wściekła','Wesoła','Neutralna','Zaskoczona','Szydercza']],
+  detail:['Dodatek',['Brak','Piegi','Kolczyk','Plaster','Blizna','Przepaska na oko','Barwy wojenne']]
 };
 const attributes=['Siła','Zręczność','Żywotność'];
 function initial(){
@@ -48,7 +48,9 @@ function selector(key) {
   const arrow=(direction)=>`<button class="round" data-feature="${key}" data-step="${direction}"
    aria-label="${title} — ${direction<0?'wstecz':'dalej'}"><svg viewBox="0 0 24 24" aria-hidden="true">
    <path transform="translate(12 12) scale(${direction} 1)" d="M-5 -8L6 0L-5 8Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></button>`;
-  return `<div class="option">${arrow(-1)}<div><small>${title}</small><strong id="${key}" aria-live="polite"></strong></div>${arrow(1)}</div>`;
+  return `<div class="option">${arrow(-1)}<button class="pick" data-pick="${key}" aria-haspopup="dialog" title="Pokaż wszystkie warianty">
+    <small>${title} <svg aria-hidden="true"><use href="#tiles"/></svg></small>
+    <strong id="${key}" aria-live="polite"></strong></button>${arrow(1)}</div>`;
 }
 function lookOf(h) {
   const [,skin,shade]=skinColors[h.skin], [,hair,hairLight]=hairColors[h.hair];
@@ -56,8 +58,41 @@ function lookOf(h) {
   const [,fabric,fold,beltColor]=clothColors[h.cloth];
   return {...h,skin,shade,hair,hairLight,beardColor,beardLight,fabric,fold,beltColor};
 }
+// Jeden rysunek głowy w kreatorze, przeglądzie wariantów i na liście zapisów.
+function portraitFrame(h) {
+  const x = [3,7].includes(h.style) ? -19 : h.style===1 ? -11 : 0;
+  const wide = [1,3,7,8].includes(h.style);
+  const size = h.beard===1 ? 224 : wide ? 201 : [2,5].includes(h.style) ? 160 : 140;
+  const y = h.beard===1 ? 16 : 0;
+  return {x,y,size};
+}
 function bust(h) {
-  return `<svg viewBox="-61 -63 122 122" aria-hidden="true"><path d="M-56 68Q-55 44 -18 36V17H18V36Q55 44 56 68" fill="${skinColors[h.skin][1]}" stroke="#1e1110" stroke-width="4"/>${drawFace(lookOf(h))}</svg>`;
+  const {x,y,size}=portraitFrame(h);
+  const look=lookOf(h);
+  return `<svg viewBox="${x-size/2} ${y-size/2} ${size} ${size}" aria-hidden="true">
+    <path d="M-78 133V85Q-80 54 -17 40V18H17V40Q80 54 78 85V133" fill="${look.skin}" stroke="#1e1110" stroke-width="4"/>
+    ${drawFace(look)}</svg>`;
+}
+function showVariants(key){
+  const [title,names]=choices[key];
+  const area=dialog(title);
+  $('book').classList.add('variants');
+  const grid=document.createElement('div');
+  grid.className='variantGrid';
+  names.forEach((name,index)=>{
+    const choice=action(name,()=>{
+      edit(next=>next[key]=index);
+      $('book').close();
+    },'sample');
+    choice.setAttribute('aria-pressed',hero[key]===index);
+    const icon=document.createElement('span');
+    icon.className='portrait';
+    icon.innerHTML=bust({...hero,[key]:index});
+    choice.prepend(icon);
+    grid.append(choice);
+  });
+  area.append(grid);
+  grid.querySelector('[aria-pressed=true]').focus({preventScroll:true});
 }
 function makeControls() {
   $('options').innerHTML=[
@@ -85,11 +120,65 @@ function makeControls() {
   </svg>`;
 }
 function hexPoint(n){return n>5?[0,0]:[43*Math.sin(Math.PI*n/3),-43*Math.cos(Math.PI*n/3)]}
-function paint(){
+const shapeNotes={
+  Nowicjusz:'Rozdaj punkty, aby zmienić sylwetkę.',
+  Kulturysta:'Szerokie barki i mocne ramiona.',
+  Atleta:'Mocne barki i wąska talia.',
+  Akrobata:'Długie nogi i smukła talia.',
+  Zapaśnik:'Szeroki pas i silne nogi.',
+  Osiłek:'Masywny tułów i krótsze nogi.',
+  Siłacz:'Potężne barki i grube ramiona.',
+  Wszechstronny:'Równomierna budowa ciała.',
+  Mieszana:'Połączenie kilku typów budowy.'
+};
+let zoomed=false, armored=false;
+let visibleDims, frameRequest;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function renderFigure(dims,animate){
+  cancelAnimationFrame(frameRequest);
+  const look=lookOf(hero);
+  const figure=$('figure'), closeup=$('closeup');
+  $('zoom').setAttribute('aria-pressed',zoomed);
+  $('armor').setAttribute('aria-pressed',armored);
+  $('zoom').querySelector('span').textContent=zoomed?'Pokaż sylwetkę':'Powiększ twarz';
+  $('armor').querySelector('span').textContent=armored?'Zdejmij zbroję':'Przymierz zbroję';
+  closeup.hidden=!zoomed;
+  figure.style.display=zoomed?'none':'';
+  if(zoomed){
+    const {x,y,size}=portraitFrame(hero);
+    const head=490-dims[0]+40;
+    closeup.innerHTML=`<svg viewBox="${x-size/2} ${head+y-size/2} ${size} ${size}" aria-hidden="true">${drawBody(look,dims,armored)}</svg>`;
+    visibleDims=dims;
+    return;
+  }
+  closeup.replaceChildren();
+  const draw=values=>{
+    visibleDims=values;
+    // Zachowaj fazę oddechu i mrugania przy kolejnych zmianach rysunku.
+    const tick=performance.now();
+    figure.style.setProperty('--breath-delay',-(tick%3000)+'ms');
+    figure.style.setProperty('--blink-delay',-(tick%4400)+'ms');
+    figure.innerHTML=drawBody(look,values,armored);
+  };
+  if(!animate||!visibleDims||reducedMotion.matches)return draw(dims);
+  const from=visibleDims, start=performance.now();
+  function step(now){
+    const t=Math.max(0,Math.min(1,(now-start)/190));
+    if(t===1)return draw(dims);
+    draw(dims.map((n,i)=>n+(from[i]-n)*(1-t)**3));
+    frameRequest=requestAnimationFrame(step);
+  }
+  frameRequest=requestAnimationFrame(step);
+}
+function paint(animate=false){
   const {dims,weights,left,label}=proportions(hero.points);
-  $('figure').innerHTML=drawBody(lookOf(hero),dims);
-  $('figure').setAttribute('aria-label','Sylwetka gladiatora — '+label.toLowerCase());
-  for(const key of Object.keys(choices))$(key).textContent=choices[key][1][hero[key]];
+  renderFigure(dims,animate);
+  $('figure').setAttribute('aria-label','Sylwetka gladiatora — '+label.toLowerCase()+(armored?', w zbroi':''));
+  for(const key of Object.keys(choices)){
+    const title=choices[key][1][hero[key]];
+    $(key).textContent=title;
+    $(key).classList.toggle('long',title.length>14);
+  }
   for(const b of document.querySelectorAll('[data-tone]'))b.setAttribute('aria-pressed',+b.dataset.index===hero[b.dataset.tone]);
   $('left').textContent=left;
   for(const b of document.querySelectorAll('[data-attr]'))b.disabled=b.dataset.step>0 ? !left : !hero.points[b.dataset.attr];
@@ -98,46 +187,129 @@ function paint(){
     [...$('bar'+i).children].forEach((el,j)=>el.classList.toggle('filled',j<v));
   });
   $('reset').disabled=left===BUDGET;
+  $('shapeTitle').textContent=left&&left!==BUDGET?'Kierunek rozwoju':'Sylwetka';
   $('kind').textContent=label;
+  $('shapeNote').textContent=shapeNotes[label];
   for (const [j,key] of ['cx','cy'].entries()){
     const n=weights.reduce((sum,w,i)=>sum+w*hexPoint(i)[j],0)/BUDGET;
     $('position').setAttribute(key,n);
   }
   $('position').style.visibility=left===BUDGET?'hidden':'visible';
+  if($('name').value!==hero.name){$('name').value=hero.name;resizeName()}
+  updateHistory();
 }
 function resizeName(){
-  $('name').style.fontSize=hero.name.length>15?'17rem':hero.name.length>11?'21rem':'';
+  const field=$('name');
+  field.style.fontSize='';
+  if(!field.value)return;
+  const css=getComputedStyle(field);
+  const width=field.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+  const ctx=resizeName.ctx??=document.createElement('canvas').getContext('2d');
+  ctx.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+  const needed=ctx.measureText(field.value).width;
+  if(needed>width-4)field.style.fontSize=Math.max(10,parseFloat(css.fontSize)*(width-4)/needed)+'px';
+}
+window.addEventListener('resize',resizeName);
+document.fonts.ready.then(resizeName);
+
+// Historia edycji tej postaci. Zbliżenie i przymiarka nie modyfikują zapisu.
+const past=[],future=[];
+const snapshot=h=>({...h,points:h.points.slice()});
+const sameHero=(a,b)=>Object.keys(initial()).every(k=>k==='points'
+  ? a.points.every((v,i)=>v===b.points[i]) : a[k]===b[k]);
+let savedHero=initial(),nameAtFocus;
+function updateHistory(){
+  $('undo').disabled=!past.length;
+  $('redo').disabled=!future.length;
+}
+function remember(previous){
+  past.push(previous);
+  if(past.length>80)past.shift();
+  future.length=0;
+  updateHistory();
+}
+function apply(next){
+  const statsChange=next.points.some((v,i)=>v!==hero.points[i]);
+  if(statsChange)zoomed=false;
+  hero=next;
+  paint(statsChange);
+}
+function edit(mutate){
+  const next=snapshot(hero);
+  mutate(next);
+  if(sameHero(next,hero))return;
+  remember(hero);
+  apply(next);
+}
+function travel(from,to){
+  if(!from.length)return;
+  to.push(hero);
+  apply(from.pop());
 }
 function setHero(value,id){
-  hero={...value,points:value.points.slice()};
+  hero=snapshot(value);
+  savedHero=snapshot(value);
   playerId=id;
-  $('name').value=hero.name;
-  resizeName();
+  past.length=future.length=0;
+  zoomed=armored=false;
   paint();
 }
-$('name').addEventListener('input',e=>{hero.name=e.target.value;resizeName()});
-$('name').addEventListener('focus',e=>e.target.select());
+function switchHero(data,id){
+  function proceed(){setHero(data,id);$('book').close()}
+  if(sameHero(hero,savedHero))return proceed();
+  const area=dialog('Niezapisane zmiany','Porzucić zmiany w edytowanej postaci?');
+  const buttons=document.createElement('div');
+  buttons.className='dialogActions';
+  buttons.append(action('Wróć',()=>$('book').close(),'action wood'),action('Porzuć zmiany',proceed,'action wood'));
+  area.append(buttons);
+}
+// Jedno wpisanie imienia odpowiada jednemu krokowi historii.
+$('name').addEventListener('input',e=>{
+  hero.name=e.target.value;
+  $('undo').disabled=!past.length && hero.name===nameAtFocus;
+  resizeName();
+});
+$('name').addEventListener('focus',e=>{nameAtFocus=hero.name;e.target.select()});
+$('name').addEventListener('blur',()=>{
+  if(nameAtFocus!==hero.name)remember({...hero,name:nameAtFocus});
+  else updateHistory();
+});
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+document.addEventListener('keydown',e=>{
+  if($('book').open||e.target===$('name')||e.altKey||!(e.ctrlKey||e.metaKey))return;
+  const key=e.key.toLowerCase();
+  if(key!=='z'&&key!=='y')return;
+  e.preventDefault();
+  if(key==='y'||e.shiftKey)travel(future,past);
+  else travel(past,future);
+});
 $('app').addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b||b.disabled)return;
-  const {tone,index,feature,step,attr,page}=b.dataset;
+  $('message').hidden=true;
+  const {tone,index,feature,step,attr,page,pick}=b.dataset;
   if(page) {
     $('app').classList.toggle('stats-page',page==='stats');
     document.querySelectorAll('[data-page]').forEach(t=>t.setAttribute('aria-pressed',b===t));
+    if(page==='stats'&&zoomed){zoomed=false;paint()}
     return;
   }
-  if(tone)hero[tone]=+index;
-  else if(feature) {
+  if(pick)return showVariants(pick);
+  if(tone)return edit(next=>next[tone]=+index);
+  if(feature){
     const n=choices[feature][1].length;
-    hero[feature]=(hero[feature]+n+Number(step))%n;
+    return edit(next=>next[feature]=(hero[feature]+n+Number(step))%n);
   }
-  else if(attr!==undefined)hero.points[attr]+=Number(step);
-  else if(b.id==='reset')hero.points=[0,0,0];
-  else if(b.id==='save')return saveHero();
-  else if(b.id==='list')return showSaves();
-  else return;
-  paint();
+  if(attr!==undefined)return edit(next=>next.points[attr]+=Number(step));
+  switch(b.id){
+    case 'reset':return edit(next=>next.points=[0,0,0]);
+    case 'zoom':zoomed=!zoomed;return paint();
+    case 'armor':armored=!armored;zoomed=false;return paint();
+    case 'undo':return travel(past,future);
+    case 'redo':return travel(future,past);
+    case 'save':return saveHero();
+    case 'list':return showSaves();
+  }
 });
 
 // Zapis w przeglądarce. Odczytujemy wyłącznie nazwy, indeksy z list i legalne rozkłady punktów.
@@ -177,20 +349,21 @@ function action(text,fn,style='wood'){
 }
 function dialog(title,info){
   const area=$('content');
+  $('book').classList.remove('variants');
   area.replaceChildren();
   const heading=document.createElement('h2');
   heading.textContent=title;heading.id='dialogTitle';area.append(heading);
   if(info){const msg=document.createElement('p');msg.textContent=info;area.append(msg)}
   $('book').setAttribute('aria-labelledby','dialogTitle');
   if(!$('book').open)$('book').showModal();
+  $('book').scrollTop=0;
   return area;
 }
 function problem(){
   dialog('Brak zapisu','Przeglądarka zablokowała zapis albo nie udało się odczytać danych. Otwórz plik w zwykłym oknie z włączonym przechowywaniem danych. Twój gladiator pozostaje w edytorze.');
 }
 function saveHero(){
-  hero.name=hero.name.trim();
-  $('name').value=hero.name;
+  if(hero.name!==hero.name.trim())edit(next=>next.name=hero.name.trim());
   if(!hero.name){notify('Wpisz imię gladiatora.');$('name').focus();return}
   if(!valid(hero))return notify('Sprawdź dane postaci.');
   const list=readSaves();
@@ -202,8 +375,9 @@ function saveHero(){
     const next=[{id,data:hero},...fresh.filter(row=>row.id!==id)];
     if(!storeSaves(next))return problem();
     playerId=id;
+    savedHero=snapshot(hero);
     $('book').close();
-    notify('Zapisano postać „'+hero.name+'” w tej przeglądarce.');
+    notify('Zapisano postać „'+hero.name+'”.');
   };
   const create=()=>write(Date.now().toString(36)+Math.random().toString(36).slice(2,8));
   if(!old)return create();
@@ -222,21 +396,21 @@ function showSaves(){
     const name=document.createElement('strong');name.textContent=data.name;
     const desc=document.createElement('small');desc.textContent=proportions(data.points).label+' · '+data.points.join(' / ');
     desc.title=attributes.join(' / ');info.append(name,desc);
-    const open=action('Wczytaj',()=>{setHero(data,id);$('book').close()});
+    const open=action('Wczytaj',()=>switchHero(data,id));
     const del=action('×',()=>{
       const area=dialog('Usuń postać','Usunąć zapis „'+data.name+'”?');
       const buttons=document.createElement('div');buttons.className='dialogActions';
       buttons.append(action('Anuluj',showSaves,'action wood'),action('Usuń',()=>{
         const fresh=readSaves();
         if(!fresh||!storeSaves(fresh.filter(row=>row.id!==id)))return problem();
-        if(playerId===id)playerId=null;
+        if(playerId===id){playerId=null;savedHero=initial()}
         showSaves();
       },'action wood'));area.append(buttons);
     },'round');
     del.setAttribute('aria-label','Usuń zapis '+data.name);
     row.append(portrait,info,open,del);area.append(row);
   }
-  area.append(action('Nowa postać',()=>{setHero(initial(),null);$('book').close()},'action wood'));
+  area.append(action('Nowa postać',()=>switchHero(initial(),null),'action wood'));
 }
 $('close').onclick=()=>$('book').close();
 $('book').addEventListener('click',e=>{

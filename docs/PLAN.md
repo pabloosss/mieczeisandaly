@@ -14,7 +14,9 @@
 - [ ] Przygotować własną postać 2D z oddzielną głową, tułowiem, miednicą, dłońmi, stopami i zginanymi kończynami.
 - [x] Dodać podgląd rozdzielania i cofania punktów siły, zręczności i żywotności. Zapewnić możliwość powrotu do wyglądu początkowego.
 - [x] Umożliwić tworzenie gladiatora od zera bez gotowych postaci, losowania wyglądu i automatycznego podziału punktów.
-- [ ] Dodać przełączany zestaw wyposażenia z napierśnikiem, naramiennikiem, nagolennikami, mieczem i tarczą.
+- [x] Dodać galerię wariantów jednej cechy, zbliżenie twarzy i historię zmian.
+- [x] Udostępnić przymiarkę napierśnika, naramiennika, nagolenników i sandałów dopasowanych do sylwetki podczas oddychania.
+- [ ] Dodać miecz, tarczę i mocowania wyposażenia do ruchu w walce.
 - [ ] Przygotować stanie w gotowości, zamach, wykrok, trafienie, powrót do gardy i blok. Obejrzeć ruch w obie strony.
 
 ### Co można już sprawdzić
@@ -23,8 +25,10 @@
 2. Wpisz imię. Wybierz różne kolory włosów i zarostu oraz zmień kolor przepaski. Sprawdź, czy każda opcja zmienia tylko wybrany element.
 3. Przyciskami **+** i **−** odtwórz [rozkłady punktów](GLADIATOR.md#sześciokąt-sylwetek). Sprawdź, czy postać zachowuje rysy twarzy, kliknięcie wykresu nie zmienia punktów, a cofnięcie całego podziału zachowuje imię i wygląd.
 4. Zapisz postać, otwórz ponownie ten sam plik i wczytaj zapis. Porównaj imię, wygląd i punkty. Jeśli masz zapis z poprzedniej wersji, sprawdź też jego odczyt.
+5. Przybliż twarz lupą, kliknij nazwę fryzury i wybierz inny wariant. Cofnij i ponów zmianę. Przy zmianie postaci sprawdź, czy można wrócić do niezapisanego wyglądu.
+6. Włącz przymiarkę, porównaj skrajne sylwetki oraz podział 6/0/6. Przy zmianie koloru przepaski sprawdź ozdobę napierśnika. Po wyłączeniu przymiarki punkty i wygląd mają pozostać bez zmian.
 
-### Pełna próba po dodaniu wyposażenia
+### Pełna próba po dodaniu broni i animacji walki
 
 1. Bez podpisów porównać start, trzy warianty po 12 punktów w jednej cesze oraz wariant mieszany 6 siły i 6 żywotności. Zwrócić szczególną uwagę na zręczność.
 2. Na każdej sylwetce założyć ten sam komplet i wykonać cios oraz blok. Dłoń trzyma rękojeść, napierśnik nie zasłania głowy, elementy stykają się w stawach, a stopa podporowa nie ślizga się.

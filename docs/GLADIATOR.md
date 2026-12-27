@@ -6,7 +6,11 @@
 
 Po otwarciu [kreatora](../kreator/index.html) i po wybraniu **Nowa postać** pole imienia jest puste. Gladiator ma łysą głowę i neutralną minę. Zaczyna bez zarostu i dodatków, z zerowymi atrybutami oraz 12 wolnymi punktami.
 
-Gracz sam wybiera kolor skóry, fryzurę, kolor włosów, zarost, kolor zarostu, minę, dodatek i kolor przepaski. Usunięto gotowe postacie i losowanie wyglądu. Sylwetka zmienia się z każdym przydzielonym punktem, a wybrane szczegóły wyglądu pozostają bez zmian. Ruch w podglądzie obejmuje oddychanie i mruganie. Szkielet do walki i mocowania zbroi są jeszcze do wykonania.
+Gracz sam wybiera kolor skóry, fryzurę, kolor włosów, zarost, kolor zarostu, minę, dodatek i kolor przepaski. Usunięto gotowe postacie i losowanie wyglądu. Sylwetka zmienia się z każdym przydzielonym punktem, a wybrane szczegóły wyglądu pozostają bez zmian. Kliknięcie nazwy między strzałkami otwiera galerię wybranej cechy. Każda miniatura pokazuje tego samego gladiatora z jedną zmianą. Dostępnych jest 9 fryzur, 8 opcji zarostu, 8 min i 7 opcji dodatków. Gracz może wybrać m.in. fryzurę „Wicher”, podkręcone wąsy, przepaskę na oko albo barwy wojenne w kolorze tkaniny przy pasie.
+
+Lupa przybliża twarz. Zmiana atrybutów przywraca pełny widok. Przejście między sylwetkami trwa 190 ms i uwzględnia systemowe ograniczenie animacji. W podglądzie gladiator oddycha i mruga. Szkielet do walki pozostaje do wykonania.
+
+Historia przechowuje do 80 zmian bieżącej postaci. Cofnięcie całego podziału punktów to jeden krok. Wczytanie postaci lub rozpoczęcie nowej czyści historię. Jeśli gracz ma niezapisane zmiany, kreator pyta o ich porzucenie przed przełączeniem postaci. Zbliżenie i przymiarka służą wyłącznie do podglądu.
 
 - [body.js](../kreator/body.js) wyznacza proporcje i rysuje tułów oraz kończyny w SVG.
 - [face.js](../kreator/face.js) rysuje głowę i jej elementy.
@@ -49,7 +53,9 @@ Przy ocenie następnej wersji porównaj nowicjusza z akrobatą po zasłonięciu 
 
 ## Wyposażenie i ruch
 
-Każdy element ma własne mocowanie. Punkty zaczepienia podążają za stawami. Dopasowanie pancerza powinno zachować rozpoznawalny kształt i ornamenty przedmiotu.
+**Działa w kreatorze.** Przycisk z napierśnikiem włącza lub wyłącza przymiarkę. Napierśnik ze skrzydłami i jeden naramiennik zmieniają kształt razem z tułowiem i poruszają się przy oddychaniu. Wymiary nagolenników i sandałów zależą od nóg. Kamień na piersi przyjmuje kolor przepaski. Przymiarka pozostawia punkty bez zmian i nie dodaje graczowi przedmiotu.
+
+**Do przygotowania na potrzeby walki.** Każdy element ma mieć własne mocowanie. Punkty zaczepienia powinny podążać za stawami. Dopasowanie pancerza powinno zachować rozpoznawalny kształt i ornamenty przedmiotu.
 
 | Element | Co kontrolować podczas ruchu |
 | --- | --- |

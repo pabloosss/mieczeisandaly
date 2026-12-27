@@ -1,5 +1,5 @@
 // Jednostki lokalne głowy. Czubek czaszki jest na y = -40, broda na y = 40.
-function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hairLight, style=0, beard=0, mood=0, detail=0}) {
+function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hairLight, fabric='#b53532', style=0, beard=0, mood=0, detail=0}) {
   const ink='#1e1110', gold='#ffbe39', ivory='#fffaf1';
   const p=(d,c=ink,w=0)=>`<path d="${d}" fill="${c}" stroke="${w?ink:'none'}" stroke-width="${w}"/>`;
   const dot=(x,y,r,c=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`;
@@ -9,6 +9,13 @@ function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hai
   const repeat=(d)=>d+`<g transform="scale(-1 1)">${d}</g>`;
   const tie=(d)=>p(d,gold,2.7);
   const shadeHair=d=>`<g opacity=".17">${p(d,'#130d1c')}</g>`;
+
+  function bun(){
+    return lock('M-28 -29Q-47 -23 -54 -40C-61 -54 -48 -68 -31 -66Q-13 -65 -12 -48Q-11 -34 -28 -29Z')
+      +glint('M-51 -42Q-54 -61 -33 -62Q-44 -58 -45 -49L-39 -55L-42 -46Z')
+      +line('M-20 -60Q-35 -64 -36 -48Q-36 -39 -27 -40Q-20 -42 -23 -50',2.4)
+      +tie('M-37 -29L-22 -43Q-16 -46 -15 -38L-30 -23Q-37 -21 -37 -29Z');
+  }
 
   // Część fryzury za głową i część nad czołem.
   function hairdo(){
@@ -47,6 +54,20 @@ function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hai
       case 6: return ['',lock('M-31 8Q-48 5 -54 -1Q-53 -52 -1 -54Q47 -55 48 -4L32 3L30 -15Q10 -17 -22 -14L-22 6Z')
         +glint('M-42 -16Q-40 -30 -25 -39L-32 -24L-21 -38Q-27 -25 -28 -20ZM2 -19L4 -35L7 -20ZM27 -19L22 -37Q30 -31 31 -21ZM35 -31Q40 -27 40 -16Z')
         +shadeHair('M-52 -1L-43 -7L-42 -1L-24 -9L-24 4L-30 6Z')];
+      case 7: return [
+        lock('M-19 25Q-41 27 -61 14L-46 11Q-73 7 -85 -14L-60 -11L-81 -32L-25 -37Z')
+        +shadeHair('M-61 -17L-33 -7L-35 21L-56 14L-41 11Q-67 4 -78 -10L-49 -7Z'),
+        lock('M-26 4Q-34 -11 -65 -11L-48 -20Q-73 -24 -97 -52L-61 -46L-79 -70Q-39 -49 -20 -60L-35 -77Q-17 -69 12 -65C38 -62 52 -41 34 -20L31 -9L22 -26Q9 -19 -12 -27L-8 -21Q-23 -23 -26 4Z')
+        +glint('M-60 -57Q-27 -43 -8 -55Q14 -62 29 -48Q15 -55 3 -50L10 -47Q-10 -43 -27 -42L-21 -46Q-47 -44 -60 -57ZM-78 -44L-46 -37L-53 -33Q-68 -36 -78 -44Z')
+        +shadeHair('M-48 -21Q-32 -34 -6 -32Q27 -25 36 -39L31 -16L23 -29Q10 -22 -18 -31L-13 -25Q-24 -21 -27 -4Q-32 -12 -56 -12Q-44 -20 -30 -21Z')
+        +line('M-61 -46L-41 -42M-20 -60L-10 -63M-48 -20L-37 -22',2.5)
+      ];
+      case 8: return [
+        `<g transform="translate(-4 0)">${repeat(bun())}</g>`,
+        lock('M-35 4C-43 -28 -26 -45 -4 -45Q30 -45 34 -10L26 -19Q10 -19 6 -29Q1 -21 -15 -20L-10 -26Q-26 -21 -25 5Z',3)
+        +glint('M-30 -10Q-31 -32 -11 -39L-16 -33L-3 -38Q-12 -31 -24 -25ZM11 -36Q22 -34 26 -23L18 -29L20 -25Z')
+        +line('M6 -29Q3 -34 3 -40',2)
+      ];
       default: return ['',''];
     }
   }
@@ -78,6 +99,11 @@ function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hai
         +gleam('M-3 36L12 35L1 39L-3 43Z');
       case 5: return strand('M-32 5L-24 6Q-21 26 -11 24Q-2 16 11 18Q25 16 29 23L32 8L34 27L30 40L23 43L22 48L13 47L5 51L1 47L-13 47L-20 40L-25 40L-33 23Z',3)
         +gleam('M-24 24L-13 30L-18 35ZM-10 37L7 45L-7 43Z');
+      case 6: return strand('M-32 4L-22 5Q-21 17 -10 19L-5 38L-16 35L-16 41Q-34 40 -44 30L-36 29Q-45 21 -44 14L-34 18Z',3)
+        +strand('M32 6Q30 15 26 19L22 36L31 33L31 38L45 28L39 26L44 14L35 17Z',3)
+        +gleam('M-28 11L-23 23L-16 20L-11 32L-18 27L-21 32Q-29 26 -28 11ZM32 16L35 24L32 22L26 30L28 21Z');
+      case 7: return strand('M10 19C-9 10 -28 40 -47 26C-60 16 -45 6 -42 16Q-42 21 -47 18C-41 34 -27 14 -42 6C-61 -4 -77 33 -49 43C-19 53 -11 27 10 24C31 27 49 54 67 31C76 13 61 -2 48 7C37 15 48 31 56 18Q49 21 51 15C55 8 68 20 55 27C43 34 25 11 10 19Z',3.3)
+        +gleam('M-59 21Q-53 42 -26 32Q-54 49 -59 21ZM-25 31Q-6 17 6 21L-4 23L1 24ZM15 21Q27 20 43 32L25 25L28 28ZM49 34Q64 33 65 21Q67 36 49 34Z');
       default: return '';
     }
   }
@@ -89,7 +115,9 @@ function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hai
       'M-13 4H9C9 20 -13 18 -13 4ZM12 4H30C31 18 13 19 12 4Z',
       'M-13 0L9 6C7 20 -12 15 -13 0ZM13 7L30 0Q30 20 13 7Z',
       'M-13 5C-10 -5 9 -5 10 6C9 19 -14 19 -13 5ZM12 5C12 -5 29 -5 30 5C31 18 13 19 12 5Z',
-      'M-12 3Q-2 0 9 3C10 17 -13 18 -12 3ZM13 3Q21 0 30 3C31 17 12 17 13 3Z'
+      'M-12 3Q-2 0 9 3C10 17 -13 18 -12 3ZM13 3Q21 0 30 3C31 17 12 17 13 3Z',
+      'M-15 5C-15 -10 10 -11 10 5C10 19 -15 19 -15 5ZM12 5C12 -10 31 -9 31 5C31 18 12 19 12 5Z',
+      'M12 5Q21 4 30 -1C32 15 13 16 12 5Z'
     ];
     const brows=[
       'M-12 -9L9 -4L8 0L-13 -7ZM12 -5L23 -15L26 -12L15 -2Z',
@@ -97,48 +125,71 @@ function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hai
       'M-15 -6Q-5 -5 9 -6L8 -3Q-7 -2 -15 -6ZM12 -5Q24 -10 30 -6L30 -4L12 -3Z',
       'M-15 -7L9 0V4L-15 -3ZM12 1L29 -9L31 -5L13 5Z',
       'M-14 -6Q-10 -14 5 -7Q-6 -9 -12 -4ZM14 -8Q20 -15 29 -9L29 -7Q21 -10 14 -6Z',
-      'M-12 -6Q-2 -9 8 -6L8 -4Q-2 -6 -12 -4ZM14 -6Q22 -9 29 -6L29 -4Q22 -6 14 -4Z'
+      'M-12 -6Q-2 -9 8 -6L8 -4Q-2 -6 -12 -4ZM14 -6Q22 -9 29 -6L29 -4Q22 -6 14 -4Z',
+      'M-16 -8Q-12 -19 3 -12L2 -10Q-9 -14 -14 -7ZM14 -11Q24 -21 29 -9L27 -8Q23 -14 15 -9Z',
+      'M-16 -1Q-11 -11 5 -4L4 -1Q-7 -5 -16 -1ZM12 -3Q23 -5 26 -15L29 -13Q26 -2 13 0Z'
     ];
-    const squint=+mood===2;
-    const eyes=p(lids[mood],ivory)
-      +dot(5.3,squint?7:5.6,3.8)+dot(26,squint?7:5.6,3.6)
-      +(squint?line('M-13 4H9M12 4H30',2.2):'');
+    let eyes=p(lids[mood],ivory);
+    if(+mood===6)eyes+=dot(1.7,4.7,2.7)+dot(24,4.7,2.7);
+    else if(+mood===7)eyes+=line('M-14 3L6 8L-11 11',3)+dot(25,6,3.5);
+    else {
+      const squint=+mood===2;
+      eyes+=dot(5.3,squint?7:5.6,3.8)+dot(26,squint?7:5.6,3.6)
+        +(squint?line('M-13 4H9M12 4H30',2.2):'');
+    }
     return `<g class="eyes">${eyes}</g>`+p(brows[mood],ink,1.3)+line('M9 16H13',2.4);
   }
 
   function lips(){
     if(+beard===3)return '';
     const mouthInk=(+beard===1||+beard===5)?ivory:ink;
-    return [
+    const mouth=[
       p('M-4 23Q8 27 23 21Q15 31 -4 23Z',mouthInk,1.15),
       p('M-7 22Q9 26 23 22Q20 34 10 33Q-5 32 -7 22Z',ink,2)
         +p('M-2 24L4 25L4 28L7 28L7 25L17 24L16 28L0 27Z',ivory),
       p('M-3 29Q4 21 20 27Q9 24 -3 29Z',mouthInk,1.3),
       p('M-2 29Q6 23 21 27Q9 26 -2 29Z',mouthInk,1.8),
       p('M-5 22Q10 26 24 21Q14 36 -5 22Z',ivory,2.1),
-      p('M2 25Q10 26 19 25Q10 27 2 25Z',mouthInk,1.8)
+      p('M2 25Q10 26 19 25Q10 27 2 25Z',mouthInk,1.8),
+      dot(11,26,6.6)+p('M7 29Q11 25 15 29Q11 33 7 29Z','#ec7561'),
+      p('M-6 26Q8 26 25 18Q22 33 9 33Q1 33 -6 26Z',ink,2)
+        +p('M-1 27Q10 27 21 22L19 27L16 28L16 26L14 29Q5 32 -1 27Z',ivory)
     ][mood];
+    return +beard===7 ? `<g transform="translate(4 17) scale(.63 .56)">${mouth}</g>` : mouth;
   }
 
   function accent(){
     switch(+detail){
-      case 1:return [[-19,13],[-15,18],[-10,15],[-21,20],[-8,21],[26,17],[29,14]]
-        .map(([x,y])=>dot(x,y,1.55,shade)).join('');
       case 2:return tie('M-40 15C-50 24 -37 39 -30 26Q-28 19 -32 16L-35 19C-31 29 -44 29 -37 18Z')+dot(-41,21,1.4,ivory);
       case 3:return p('M2 14Q9 11 21 14L23 19L21 21H2Q-2 18 2 14Z','#ecae74',1.8)
         +p('M7 13L7 20H15L15 13Z','#ffdeaa')+dot(4,17,1,'#a76444')+dot(18,17,1,'#a76444');
-      case 4:return p('M-15 -24L-7 -10L-12 -11L-6 -3L-9 -6ZM-8 12L-3 23L-6 21L-5 25L-10 13Z','#9e4234');
+      case 5:return p('M-16 -6Q-4 -5 10 -7L11 7C10 21 -15 19 -16 7Z','#362531',3)
+        +p('M-14 -1Q-4 3 8 -2L8 3Q-2 7 -13 6Z','#614744')
+        +dot(-11,3,1.6,gold)+dot(6,1,1.6,gold);
       default:return '';
     }
   }
 
+  // Włosy powinny przykrywać pasek, bliznę, piegi i farbę.
+  function skinAccent(){
+    switch(+detail){
+      case 1:return [[-19,13],[-15,18],[-10,15],[-21,20],[-8,21],[26,17],[29,14]]
+        .map(([x,y])=>dot(x,y,1.55,shade)).join('');
+      case 4:return p('M-15 -24L-7 -10L-12 -11L-6 -3L-9 -6ZM-8 12L-3 23L-6 21L-5 25L-10 13Z','#9e4234');
+      case 5:return line('M-32 2L-15 4M6 -2L23 -26',5)
+        +p('M8 -3L23 -25L10 -4Z','#906345');
+      case 6:return p('M-22 -28Q-15 -35 -6 -36L7 -15L2 -18L14 11L7 6L9 16L5 14L-5 29L-4 20L-12 24L-8 12L-18 17L-8 0L-16 -17L-11 -15Z',fabric)
+        +p('M-23 13L-15 1L-14 7ZM-25 -22L-18 -14L-16 -6ZM-15 25L-8 25L-11 30Z',fabric);
+      default:return '';
+    }
+  }
   const [back,front]=hairdo();
   return `<g stroke-linecap="round" stroke-linejoin="round">
     ${back}
     ${p('M29 4C45 -6 46 20 28 17Z',shade,4.2)}
     ${p('M-32 5C-37 -23 -21 -41 1 -40C23 -40 34 -24 33 4C34 31 24 41 6 40Q-24 39 -31 14Z',skin,4.3)}
     ${p('M-30 3Q-28 -28 -7 -36Q-25 -20 -19 8Q-17 29 10 38Q-24 35 -30 3',shade)}
-    ${front}
+    ${skinAccent()}${front}
     ${p('M-27 7C-30 -3 -43 0 -41 11Q-39 21 -27 18',skin,4)}
     ${p('M-37 10Q-37 5 -31 8Q-34 10 -32 14Z',shade)}
     ${expression()}${facialHair()}${lips()}${accent()}
