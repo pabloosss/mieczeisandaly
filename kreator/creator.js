@@ -28,7 +28,7 @@ const attributes=['Siła','Zręczność','Żywotność'];
 function initial(){
   return {
     name:'', skin:0, style:0, hair:0, beard:0, beardColor:0,
-    mood:5, detail:0, cloth:0, points:[0,0,0]
+    mood:5, detail:0, cloth:0, points:[0,0,0], skills:[0,0,0,0,0]
   };
 }
 let hero=initial(), playerId=null;
@@ -101,12 +101,16 @@ function makeControls() {
     selector('beard'),palette('beardColor','Kolor zarostu',hairColors),
     selector('mood'),selector('detail'),palette('cloth','Kolor przepaski',clothColors)
   ].join('');
-  $('stats').innerHTML=attributes.map((attr,i)=>{
-    const btn=d=>`<button class="round" data-attr="${i}" data-step="${d}" aria-label="${attr} ${d<0?'minus':'plus'}">${d<0?'−':'+'}</button>`;
-    return `<div class="stat"><svg aria-hidden="true"><use href="#${['sword','wing','heart'][i]}"/></svg><strong>${attr}</strong>
-      ${btn(-1)}<output id="points${i}">0</output>${btn(1)}
-      <div class="bar" id="bar${i}" style="--color:${['#c86b20','#3291ab','#bf3e29'][i]}">${'<i></i>'.repeat(BUDGET)}</div></div>`;
+  const rows=(key,names,icons,colors,size,notes=[])=>names.map((attr,i)=>{
+    const btn=d=>`<button class="round" data-${key}="${i}" data-step="${d}" aria-label="${attr} ${d<0?'minus':'plus'}">${d<0?'−':'+'}</button>`;
+    return `<div class="stat"><svg aria-hidden="true"><use href="#${icons[i]}"/></svg><strong>${attr}${notes[i]?`<small>${notes[i]}</small>`:''}</strong>
+      ${btn(-1)}<output id="${key}Value${i}">0</output>${btn(1)}
+      <div class="bar" id="${key}Bar${i}" style="--color:${colors[i]};--size:${size}">${'<i></i>'.repeat(size)}</div></div>`;
   }).join('');
+  $('stats').innerHTML=rows('attr',attributes,['sword','wing','heart'],['#c86b20','#3291ab','#bf3e29'],BUDGET);
+  $('skills').innerHTML=rows('skill',Walka.skills,['i-normal','i-block','i-taunt','i-bolt','i-fire'],
+    ['#c86b20','#4f7fa8','#b0487a','#d79a1c','#8a55a8'],Walka.SKILL_BUDGET,
+    ['celność ciosów','trudniej cię trafić','prowokacje i tłum','energia i odpoczynek','mikstura 1, ogień 2, leczenie 4']);
   // Sześciokąt pokazuje proporcje. Punkty przyznaje wyłącznie gracz.
   const markers=['#e78a21','#b96548','#3baccd','#9677c2','#db3824','#a83617'];
   $('hex').innerHTML=`<svg viewBox="-52 -52 104 104">
@@ -170,8 +174,11 @@ function renderFigure(dims,animate){
   }
   frameRequest=requestAnimationFrame(step);
 }
+let pool='points';
+const total=list=>list.reduce((a,b)=>a+b,0);
+const freeSkills=()=>Walka.SKILL_BUDGET-total(hero.skills);
 function paint(animate=false){
-  const {dims,weights,left,label}=proportions(hero.points);
+  const {dims,weights,left,label}=proportions(hero.points), skillsLeft=freeSkills();
   renderFigure(dims,animate);
   $('figure').setAttribute('aria-label','Sylwetka gladiatora — '+label.toLowerCase()+(armored?', w zbroi':''));
   for(const key of Object.keys(choices)){
@@ -180,13 +187,23 @@ function paint(animate=false){
     $(key).classList.toggle('long',title.length>14);
   }
   for(const b of document.querySelectorAll('[data-tone]'))b.setAttribute('aria-pressed',+b.dataset.index===hero[b.dataset.tone]);
-  $('left').textContent=left;
-  for(const b of document.querySelectorAll('[data-attr]'))b.disabled=b.dataset.step>0 ? !left : !hero.points[b.dataset.attr];
-  hero.points.forEach((v,i)=>{
-    $('points'+i).textContent=v;
-    [...$('bar'+i).children].forEach((el,j)=>el.classList.toggle('filled',j<v));
-  });
-  $('reset').disabled=left===BUDGET;
+  const body=pool==='points';
+  $('left').textContent=body?left:skillsLeft;
+  for(const [key,values,free] of [['attr',hero.points,left],['skill',hero.skills,skillsLeft]]){
+    for(const b of document.querySelectorAll(`[data-${key}]`))b.disabled=b.dataset.step>0 ? !free : !values[b.dataset[key]];
+    values.forEach((v,i)=>{
+      $(key+'Value'+i).textContent=v;
+      [...$(key+'Bar'+i).children].forEach((el,j)=>el.classList.toggle('filled',j<v));
+    });
+  }
+  for(const b of document.querySelectorAll('[data-pool]')){
+    const free=b.dataset.pool==='points'?left:skillsLeft;
+    b.setAttribute('aria-pressed',b.dataset.pool===pool);
+    b.querySelector('i').textContent=free||'';
+  }
+  $('stats').hidden=$('shape').hidden=!body;
+  $('skills').hidden=body;
+  $('reset').disabled=body ? left===BUDGET : skillsLeft===Walka.SKILL_BUDGET;
   $('shapeTitle').textContent=left&&left!==BUDGET?'Kierunek rozwoju':'Sylwetka';
   $('kind').textContent=label;
   $('shapeNote').textContent=shapeNotes[label];
@@ -214,9 +231,9 @@ document.fonts.ready.then(resizeName);
 
 // Historia edycji tej postaci. Zbliżenie i przymiarka nie modyfikują zapisu.
 const past=[],future=[];
-const snapshot=h=>({...h,points:h.points.slice()});
-const sameHero=(a,b)=>Object.keys(initial()).every(k=>k==='points'
-  ? a.points.every((v,i)=>v===b.points[i]) : a[k]===b[k]);
+const snapshot=h=>({...h,points:h.points.slice(),skills:h.skills.slice()});
+const sameHero=(a,b)=>Object.keys(initial()).every(k=>Array.isArray(a[k])
+  ? a[k].every((v,i)=>v===b[k][i]) : a[k]===b[k]);
 let savedHero=initial(),nameAtFocus;
 function updateHistory(){
   $('undo').disabled=!past.length;
@@ -276,7 +293,7 @@ $('name').addEventListener('blur',()=>{
 });
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 document.addEventListener('keydown',e=>{
-  if($('book').open||e.target===$('name')||e.altKey||!(e.ctrlKey||e.metaKey))return;
+  if(document.body.classList.contains('fighting')||$('book').open||e.target===$('name')||e.altKey||!(e.ctrlKey||e.metaKey))return;
   const key=e.key.toLowerCase();
   if(key!=='z'&&key!=='y')return;
   e.preventDefault();
@@ -287,13 +304,14 @@ $('app').addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b||b.disabled)return;
   $('message').hidden=true;
-  const {tone,index,feature,step,attr,page,pick}=b.dataset;
+  const {tone,index,feature,step,attr,skill,page,pick}=b.dataset;
   if(page) {
     $('app').classList.toggle('stats-page',page==='stats');
     document.querySelectorAll('[data-page]').forEach(t=>t.setAttribute('aria-pressed',b===t));
     if(page==='stats'&&zoomed){zoomed=false;paint()}
     return;
   }
+  if(b.dataset.pool){pool=b.dataset.pool;return paint()}
   if(pick)return showVariants(pick);
   if(tone)return edit(next=>next[tone]=+index);
   if(feature){
@@ -301,13 +319,15 @@ $('app').addEventListener('click',event=>{
     return edit(next=>next[feature]=(hero[feature]+n+Number(step))%n);
   }
   if(attr!==undefined)return edit(next=>next.points[attr]+=Number(step));
+  if(skill!==undefined)return edit(next=>next.skills[skill]+=Number(step));
   switch(b.id){
-    case 'reset':return edit(next=>next.points=[0,0,0]);
+    case 'reset':return edit(next=>next[pool]=next[pool].map(()=>0));
     case 'zoom':zoomed=!zoomed;return paint();
     case 'armor':armored=!armored;zoomed=false;return paint();
     case 'undo':return travel(past,future);
     case 'redo':return travel(future,past);
     case 'save':return saveHero();
+    case 'fight':return toArena();
     case 'list':return showSaves();
   }
 });
@@ -321,7 +341,9 @@ function valid(h) {
    validIndex(h.beardColor,hairColors)&&validIndex(h.cloth,clothColors)&&
    Object.keys(choices).every(key=>validIndex(h[key],choices[key][1]))&&
    Array.isArray(h.points)&&h.points.length===3&&h.points.every(p=>Number.isInteger(p)&&p>=0)&&
-   h.points.reduce((a,b)=>a+b,0)<=BUDGET;
+   total(h.points)<=BUDGET&&
+   Array.isArray(h.skills)&&h.skills.length===Walka.skills.length&&h.skills.every(p=>Number.isInteger(p)&&p>=0)&&
+   total(h.skills)<=Walka.SKILL_BUDGET;
 }
 function readSaves(){
   try{
@@ -332,6 +354,8 @@ function readSaves(){
       if(!row || typeof row.id!=='string' || !row.data)return null;
       row.data.beardColor ??= row.data.hair;
       row.data.cloth ??= 0;
+      // Zapisy sprzed dodania walki dostają pięć nowych cech z punktami do rozdania.
+      row.data.skills ??= [0,0,0,0,0];
       if(!valid(row.data))return null;
     }
     return list;
@@ -362,21 +386,46 @@ function dialog(title,info){
 function problem(){
   dialog('Brak zapisu','Przeglądarka zablokowała zapis albo nie udało się odczytać danych. Otwórz plik w zwykłym oknie z włączonym przechowywaniem danych. Twój gladiator pozostaje w edytorze.');
 }
-function saveHero(){
+// Po stworzeniu postaci gracz trafia od razu na arenę. Zapis następuje po drodze.
+function toArena(){
+  if(!hero.name.trim())return saveHero();
+  const free=BUDGET-total(hero.points)+freeSkills();
+  const go=()=>{
+    if(playerId&&sameHero(hero,savedHero))return enterArena(hero);
+    saveHero(()=>enterArena(hero));
+  };
+  if(!free)return go();
+  const area=dialog('Wolne punkty',`Masz jeszcze ${free} ${free===1?'punkt':free%10>1&&free%10<5&&(free<12||free>14)?'punkty':'punktów'} do rozdania. Rywal nie poczeka, aż urośniesz.`);
+  const buttons=document.createElement('div');buttons.className='dialogActions';
+  buttons.append(action('Rozdaj punkty',()=>{
+    $('book').close();
+    pool=total(hero.points)<BUDGET?'points':'skills';
+    document.querySelector('[data-page=stats]').click();
+    paint();
+  },'action wood'),action('Walcz mimo to',()=>{$('book').close();go()},'action save'));
+  area.append(buttons);
+}
+function saveHero(then){
   if(hero.name!==hero.name.trim())edit(next=>next.name=hero.name.trim());
   if(!hero.name){notify('Wpisz imię gladiatora.');$('name').focus();return}
   if(!valid(hero))return notify('Sprawdź dane postaci.');
+  // Zablokowana pamięć przeglądarki nie może zatrzymać walki.
+  const failed=()=>{
+    if(!then)return problem();
+    $('book').close();then();notify('Nie udało się zapisać postaci. Walczysz bez zapisu.');
+  };
   const list=readSaves();
-  if(!list)return problem();
+  if(!list)return failed();
   const old=list.find(entry=>entry.id===playerId);
   const write=id=>{
     const fresh=readSaves();
-    if(!fresh)return problem();
+    if(!fresh)return failed();
     const next=[{id,data:hero},...fresh.filter(row=>row.id!==id)];
-    if(!storeSaves(next))return problem();
+    if(!storeSaves(next))return failed();
     playerId=id;
     savedHero=snapshot(hero);
     $('book').close();
+    if(then)return then();
     notify('Zapisano postać „'+hero.name+'”.');
   };
   const create=()=>write(Date.now().toString(36)+Math.random().toString(36).slice(2,8));

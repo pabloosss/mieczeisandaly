@@ -53,6 +53,14 @@ async function test(page) {
   assert.deepEqual(await data(), built);
   assert.equal(await page.locator('#kind').textContent(), 'Siłacz');
   assert.equal(await page.locator('[data-attr][data-step="1"]:disabled').count(), 3);
+  // Cechy walki mają osobną pulę i nie zmieniają sylwetki.
+  await click('[data-pool="skills"]');
+  assert.equal(await page.locator('#left').innerText(), '10');
+  await click('[data-skill="0"][data-step="1"]');
+  assert.deepEqual(await data(), {...built,skills:[1,0,0,0,0]});
+  await click('#reset');
+  assert.deepEqual(await data(), built);
+  await click('[data-pool="points"]');
   await click('#save');
   await click('#reset');
   await page.keyboard.press('Control+z');
@@ -87,7 +95,7 @@ async function test(page) {
     JSON.stringify([{id:'old',data:h}])), oldHero);
   await click('#list');
   await click('.slot button.wood');
-  assert.deepEqual(await data(), {...oldHero,beardColor:oldHero.hair,cloth:0});
+  assert.deepEqual(await data(), {...oldHero,beardColor:oldHero.hair,cloth:0,skills:[0,0,0,0,0]});
   assert.deepEqual(errors, []);
 }
 

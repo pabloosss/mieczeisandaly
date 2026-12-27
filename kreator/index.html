@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stwórz gladiatora</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arena.css">
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -18,6 +19,23 @@
  <symbol id="sword" viewBox="0 0 48 48"><g stroke="#37180e" stroke-linejoin="round" stroke-width="2.7"><path d="M6 39L17 28L21 33L10 44Z" fill="#8b3022"/><circle cx="8" cy="40" r="5" fill="#ffb331"/><path d="M13 25L33 5L45 3L42 15L23 35Z" fill="#fffdeb"/><path d="M19 30L42 7L40 14L23 32Z" fill="#99bcc1" stroke="none"/><path d="M6 24L11 19L29 37L24 42L19 34L14 29Z" fill="#ffc042"/><circle cx="17.5" cy="30.5" r="4" fill="#e24f2e"/></g></symbol>
  <symbol id="wing" viewBox="0 0 48 48"><g stroke="#172737" stroke-width="2.8" stroke-linejoin="round"><path d="M6 31Q6 17 20 14Q35 12 45 4Q43 17 35 21L41 20Q37 28 29 30L34 31Q28 39 15 37L7 43L3 40Z" fill="#82d8ea"/><path d="M8 31Q10 19 24 16L41 9L25 24Z" fill="#f0fffc" stroke="none"/><path d="M6 39L30 19M13 32L23 32M19 27L29 26" fill="none"/></g></symbol>
  <symbol id="heart" viewBox="0 0 48 48"><path d="M24 43Q-4 25 4 12Q11 0 24 11Q36 0 44 12Q53 25 24 43Z" fill="#d53329" stroke="#4b150f" stroke-width="3"/><path d="M6 17Q12 2 24 14Q35 2 42 16Q36 11 28 22Q20 29 6 17" fill="#ff6950"/><path d="M10 15L14 12" stroke="#fff6c2" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="i-step" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H25V7L44 24 25 41V31H5Z" fill="#7cc36a"/><path d="M9 20H28V15" fill="none" stroke="#e6ffcf"/></g></symbol>
+ <symbol id="i-jump" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 41Q8 12 28 14L26 5 45 19 30 32 29 23Q15 21 12 42Z" fill="#7cc36a"/><path d="M10 34Q14 19 28 18" fill="none" stroke="#e6ffcf"/></g></symbol>
+ <symbol id="i-charge" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H29V4L46 24 29 44V36H20Z" fill="#ee7434"/><path d="M3 14H14M1 24H15M3 34H14" fill="none" stroke-width="4"/><path d="M23 16H32V13" fill="none" stroke="#ffe1a0"/></g></symbol>
+ <symbol id="i-quick" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 44L12 30 18 36ZM14 30L38 6 45 3 42 10 18 34Z" fill="#fffdeb"/><path d="M9 26L22 39" fill="none" stroke="#c9861c" stroke-width="6"/><path d="M4 12H18M3 20H12" fill="none" stroke-width="3"/></g></symbol>
+ <symbol id="i-heavy" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 45L22 26 26 29 14 47Z" fill="#8b3022"/><path d="M20 27Q8 14 21 3Q24 13 33 10Q44 13 45 28Q34 24 28 33Z" fill="#fffdeb"/><path d="M18 7Q12 17 21 24" fill="none" stroke="#99bcc1"/><path d="M36 36L44 42M32 40L35 46M40 33L46 33" fill="none" stroke="#c93420" stroke-width="3.5"/></g></symbol>
+ <symbol id="i-push" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6Q18 2 27 8Q32 24 24 38Q18 45 12 40Q0 26 4 6Z" fill="#c93f2c"/><circle cx="16" cy="22" r="6" fill="#ffc042"/><path d="M33 14L43 12M35 24H46M33 34L43 37" fill="none" stroke-width="4"/></g></symbol>
+ <symbol id="i-block" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3Q34 9 43 8Q46 32 24 45Q2 32 5 8Q14 9 24 3Z" fill="#ffc042"/><path d="M24 10Q31 14 37 14Q38 30 24 38Q10 30 11 14Q17 14 24 10Z" fill="#4f86b5"/><path d="M24 11V37M11 22H37" stroke="#ffe59a" stroke-width="4"/></g></symbol>
+ <symbol id="i-rest" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 26H45V34H3Z" fill="#a5612f"/><path d="M8 34V43M40 34V43" stroke-width="4"/><path d="M6 25Q8 17 18 19L43 21V26H6Z" fill="#fff0c1"/><path d="M27 5H36L27 14H37M39 2H45L39 8H46" fill="none" stroke-width="3"/></g></symbol>
+ <symbol id="i-taunt" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H45V32H25L13 44V32H3Z" fill="#fff6d8"/><path d="M12 13L20 17M36 13L28 17M14 26Q24 18 34 26" fill="none" stroke-width="3.4"/><path d="M16 18v2M32 18v2" stroke-width="4"/></g></symbol>
+ <symbol id="i-cheer" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18L30 5V37L4 27Z" fill="#ffc042"/><path d="M10 29L14 43H22L18 32" fill="#b5402a"/><path d="M36 13L44 8M37 21H46M36 29L44 34" fill="none" stroke-width="4"/></g></symbol>
+ <symbol id="i-fire" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M23 3Q26 12 34 17Q44 26 39 36Q34 46 23 45Q8 45 7 31Q7 22 14 16Q15 22 19 23Q24 13 23 3Z" fill="#ee5a24"/><path d="M24 22Q34 30 30 38Q26 43 20 41Q13 38 17 30Q21 32 24 22Z" fill="#ffd24a" stroke="none"/></g></symbol>
+ <symbol id="i-heal" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 44Q-3 26 5 12Q12 1 24 12Q36 1 43 12Q51 26 24 44Z" fill="#53a94e"/><path d="M24 16V34M15 25H33" stroke="#fffbe0" stroke-width="6"/></g></symbol>
+ <symbol id="i-potion" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 4H30V16Q42 24 40 35Q38 45 24 45Q10 45 8 35Q6 24 18 16Z" fill="#dff3f0"/><path d="M10 29Q24 24 38 29Q40 43 24 43Q8 43 10 29Z" fill="#f0a72c" stroke="none"/><path d="M15 4H33V9H15Z" fill="#8a4d27"/><path d="M26 28L20 35H27L22 41" fill="none" stroke="#fffbe0" stroke-width="3"/></g></symbol>
+ <symbol id="i-bolt" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M28 2L8 27H21L17 46 40 18H26Z" fill="#ffd043"/></g></symbol>
+ <symbol id="i-helm" viewBox="0 0 48 48"><g stroke="#37180e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 44V22Q8 5 25 5Q42 6 42 24V44H31V29H20V44Z" fill="#d98a35"/><path d="M12 5Q28 -4 44 12L38 15Q26 4 13 11Z" fill="#c93f2c"/></g></symbol>
+ <symbol id="i-back" viewBox="0 0 48 48"><use href="#i-step" transform="matrix(-1 0 0 1 48 0)"/></symbol>
+ <symbol id="i-normal" viewBox="0 0 48 48"><use href="#sword"/></symbol>
 </defs></svg>
 <main id="app">
  <header>
@@ -55,20 +73,43 @@
  <nav id="switch" aria-label="Edycja"><button aria-pressed="true" data-page="look">Wygląd</button><button aria-pressed="false" data-page="stats">Atrybuty</button></nav>
  <section class="paper attributes" aria-labelledby="attrs">
   <h2 id="attrs">Atrybuty</h2>
+  <div class="pools" role="group" aria-label="Pula punktów"><button data-pool="points" aria-pressed="true">Budowa <i></i></button><button data-pool="skills" aria-pressed="false">Walka <i></i></button></div>
   <div class="points"><span>Wolne punkty</span><strong aria-live="polite" id="left">12</strong><button class="reset" id="reset" title="Cofnij wszystkie punkty" aria-label="Cofnij wszystkie punkty">
    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 10A10.4 10.4 0 1 1 6 21M6 3V11H14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button></div>
   <div id="stats"></div>
-  <div class="bodytype">
+  <div id="skills" hidden></div>
+  <div class="bodytype" id="shape">
     <div id="hex" aria-hidden="true"></div>
     <div><small id="shapeTitle">Sylwetka</small><strong id="kind" aria-live="polite"></strong><span id="shapeNote"></span></div>
   </div>
-  <button class="action save" id="save"><svg><use href="#ok"/></svg>Zapisz postać</button>
+  <div class="finish"><button class="action wood" id="save" aria-label="Zapisz postać" title="Zapisz postać"><svg aria-hidden="true"><use href="#ok"/></svg></button><button class="action save" id="fight"><svg aria-hidden="true"><use href="#sword"/></svg>Na arenę!</button></div>
  </section>
 </main>
+<section id="arena" aria-label="Arena" hidden>
+ <svg id="scene" role="img" aria-label="Pojedynek na arenie"></svg>
+ <div class="hud">
+  <div class="card" id="card0"></div>
+  <div class="center">
+   <div class="crowd" title="Poparcie widowni"><span>Widownia</span><div><i id="crowd"></i></div><small id="crowdNote"></small></div>
+   <button class="wood" id="leave">Wyjdź</button>
+  </div>
+  <div class="card foe" id="card1"></div>
+ </div>
+ <p id="banner" aria-hidden="true"></p>
+ <div class="paper deck">
+  <div class="report"><p id="log" role="status"></p><strong id="gap"></strong></div>
+  <div id="moves"></div>
+ </div>
+ <div id="result" class="paper" role="dialog" aria-labelledby="verdict" hidden></div>
+</section>
 <dialog id="book" class="paper"><div id="content"></div><button id="close" class="round" aria-label="Zamknij">×</button></dialog>
 <p id="message" role="status" hidden></p>
+<script src="rules.js"></script>
+<script src="rivals.js"></script>
 <script src="face.js"></script>
 <script src="body.js"></script>
+<script src="fighter.js"></script>
 <script src="creator.js"></script>
+<script src="arena.js"></script>
 </body></html>
