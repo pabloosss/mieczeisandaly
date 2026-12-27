@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stwórz gladiatora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="dice" viewBox="0 0 42 42">
+  <g stroke="#3b1d0b" stroke-width="2.4" stroke-linejoin="round"><path fill="#f3b44e" d="M3 13L23 3L39 13V31L23 40L3 30Z"/><path fill="#fff2c9" d="M3 13L22 3L39 13L22 23Z"/><path fill="#dc8732" d="M22 23L39 13V31L22 40Z"/></g>
+  <g fill="#592913"><ellipse cx="22" cy="13" rx="3.7" ry="2.4"/><circle cx="9" cy="21" r="2.3"/><circle cx="15" cy="29" r="2.3"/><circle cx="27" cy="31" r="2.3"/><circle cx="31" cy="26" r="2.3"/><circle cx="35" cy="21" r="2.3"/></g></symbol>
+ <symbol id="scroll" viewBox="0 0 38 38"><g stroke="#48200e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M5 10Q1 3 10 3H31Q39 3 34 12H27L25 30Q24 35 20 35H6Q1 35 3 27H8L10 10Z" fill="#e69f4a"/><path d="M6 4Q13 4 11 12L8 27H18Q17 33 21 34Q25 34 26 28L30 8Q31 3 34 5Q33 3 30 3Z" fill="#fff2ba"/><path d="M16 12H24M15 17H22M14 22H19" stroke="#985427"/></g></symbol>
+ <symbol id="pencil" viewBox="0 0 32 32"><path d="M4 28L6 19L22 3Q24 1 27 4L29 6Q31 8 28 11L13 26Z" fill="#f9c65e" stroke="#50290e" stroke-width="2"/><path d="M20 6L26 12M6 19L13 26M4 28L9 26L6 23Z" stroke="#572609" stroke-width="2" fill="#592c0c"/></symbol>
+ <symbol id="ok" viewBox="0 0 32 32"><path d="M3 17L11 25L29 7" fill="none" stroke="#482109" stroke-linejoin="round" stroke-width="9"/><path d="M3 16L11 24L29 6" fill="none" stroke="#fff4b6" stroke-linejoin="round" stroke-width="5"/></symbol>
+ <symbol id="sword" viewBox="0 0 48 48"><g stroke="#37180e" stroke-linejoin="round" stroke-width="2.7"><path d="M6 39L17 28L21 33L10 44Z" fill="#8b3022"/><circle cx="8" cy="40" r="5" fill="#ffb331"/><path d="M13 25L33 5L45 3L42 15L23 35Z" fill="#fffdeb"/><path d="M19 30L42 7L40 14L23 32Z" fill="#99bcc1" stroke="none"/><path d="M6 24L11 19L29 37L24 42L19 34L14 29Z" fill="#ffc042"/><circle cx="17.5" cy="30.5" r="4" fill="#e24f2e"/></g></symbol>
+ <symbol id="wing" viewBox="0 0 48 48"><g stroke="#172737" stroke-width="2.8" stroke-linejoin="round"><path d="M6 31Q6 17 20 14Q35 12 45 4Q43 17 35 21L41 20Q37 28 29 30L34 31Q28 39 15 37L7 43L3 40Z" fill="#82d8ea"/><path d="M8 31Q10 19 24 16L41 9L25 24Z" fill="#f0fffc" stroke="none"/><path d="M6 39L30 19M13 32L23 32M19 27L29 26" fill="none"/></g></symbol>
+ <symbol id="heart" viewBox="0 0 48 48"><path d="M24 43Q-4 25 4 12Q11 0 24 11Q36 0 44 12Q53 25 24 43Z" fill="#d53329" stroke="#4b150f" stroke-width="3"/><path d="M6 17Q12 2 24 14Q35 2 42 16Q36 11 28 22Q20 29 6 17" fill="#ff6950"/><path d="M10 15L14 12" stroke="#fff6c2" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main id="app">
+ <header>
+  <h1><svg viewBox="0 0 620 112" aria-hidden="true">
+   <g stroke="#3c180c" stroke-width="4" stroke-linejoin="round">
+    <path d="M34 30L6 22L24 60L2 92L103 108L91 42ZM586 30L614 22L596 60L618 92L517 108L529 42Z" fill="#922617"/>
+    <path d="M52 87L103 108L91 60ZM568 87L517 108L529 60Z" fill="#521c10"/>
+    <path d="M46 15Q308 -8 574 15L567 91Q311 71 53 91Z" fill="url(#cloth)"/>
+   </g>
+   <path d="M54 22Q310 0 566 22L561 83Q310 63 59 83Z" stroke="#f7be50" fill="none" stroke-width="2.3"/>
+   <path d="M75 41l7 10 -7 10 -7 -10ZM545 41l7 10 -7 10 -7 -10Z" fill="#ffc450"/>
+   <defs><linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#db4324"/><stop offset="1" stop-color="#942018"/></linearGradient></defs>
+  </svg><span>Stwórz gladiatora</span></h1>
+  <button class="wood menu" id="list"><svg><use href="#scroll"/></svg><span>Moje postacie</span></button>
+ </header>
+ <section class="paper appearance" aria-labelledby="outfit">
+  <h2 id="outfit">Wygląd</h2>
+  <div id="options"></div>
+  <button class="wood action" id="random"><svg><use href="#dice"/></svg>Losuj wygląd</button>
+ </section>
+ <section id="stage" aria-label="Podgląd gladiatora">
+  <svg id="figure" viewBox="-156 0 312 509" role="img" aria-label="Gladiator"></svg>
+  <label class="nameplate"><svg aria-hidden="true"><use href="#pencil"/></svg><input id="name" aria-label="Imię gladiatora" maxlength="20" spellcheck="false" autocomplete="off" placeholder="Wpisz imię"><span></span></label>
+  <div id="portraits" role="group" aria-label="Gotowe warianty wyglądu i sylwetki"></div>
+ </section>
+ <nav id="switch" aria-label="Edycja"><button aria-pressed="true" data-page="look">Wygląd</button><button aria-pressed="false" data-page="stats">Atrybuty</button></nav>
+ <section class="paper attributes" aria-labelledby="attrs">
+  <h2 id="attrs">Atrybuty</h2>
+  <div class="points"><span>Wolne punkty</span><strong aria-live="polite" id="left">12</strong><button class="reset" id="reset" title="Cofnij wszystkie punkty" aria-label="Cofnij wszystkie punkty">
+   <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 10A10.4 10.4 0 1 1 6 21M6 3V11H14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button></div>
+  <div id="stats"></div>
+  <div class="bodytype">
+    <div id="hex" role="group" aria-label="Wybierz gotowy rozkład punktów"></div>
+    <div><small>Sylwetka</small><strong id="kind"></strong></div>
+  </div>
+  <button class="action save" id="save"><svg><use href="#ok"/></svg>Zapisz postać</button>
+ </section>
+</main>
+<dialog id="book" class="paper"><div id="content"></div><button id="close" class="round" aria-label="Zamknij">×</button></dialog>
+<p id="message" role="status" hidden></p>
+<script src="face.js"></script>
+<script src="body.js"></script>
+<script src="creator.js"></script>
+</body></html>

@@ -2,6 +2,14 @@
 
 [Start](../README.md) · [Plan prac](PLAN.md)
 
+## Kreator v1
+
+W [podglądzie](../kreator/index.html) sylwetka zmienia się z każdym punktem. Wygląd głowy, zarost, mimika, dodatki i kolory są niezależne od rozwoju. Sześć portretów to gotowe zestawy do edycji. Zmiany cech i przycisk losowania wyglądu działają niezależnie. Ruch w podglądzie obejmuje oddychanie i mruganie. Szkielet do walki i mocowania zbroi są jeszcze do wykonania.
+
+- [body.js](../kreator/body.js) wyznacza proporcje i rysuje tułów oraz kończyny w SVG.
+- [face.js](../kreator/face.js) rysuje głowę i jej elementy.
+- [creator.js](../kreator/creator.js) obsługuje wygląd, punkty, szablony i zapisy w `localStorage` pod kluczem `gladiatorzy.creator.v1`.
+
 ## Kierunek wybrany do dalszych prób
 
 Punktem odniesienia jest szkic **„Czterech gladiatorów, cztery sylwetki”**. Pokazuje tę samą postać na starcie i po przeznaczeniu punktów na jedną z trzech cech. To wstępnie zaakceptowany kierunek. Ostateczne proporcje, twarz i wartości liczbowe pozostają otwarte.
@@ -18,19 +26,24 @@ Na szkicu wojownik stoi przodem z lekko rozstawionymi nogami. Ma prosty czarny k
 | Zręczność | Smuklejsza talia, lżejsza góra ciała, wyraźniej zarysowane łydki i dłuższe nogi. | Sprawniejsze przemieszczanie się i uniki |
 | Żywotność | Szerszy tułów i pas, masywniejsza sylwetka z mocnym oparciem na nogach. | Większa pula zdrowia |
 
-**Największa słabość szkicu** — postać początkowa i zręczna są do siebie zbyt podobne. Najpierw porównaj je w tej samej pozie. Jeżeli po zakryciu podpisów różnicę widać dopiero z bliska, popraw proporcje talii i nóg. Nie rozwiązuj tego inną fryzurą albo kolorem stroju.
+### Sześciokąt sylwetek
 
-### Jak łączyć cechy
+Rozkład referencyjny w podglądzie obejmuje 12 punktów. To wartość robocza do oceny wyglądu. Można zostawić wolne punkty i zapisać postać w trakcie edycji.
 
-Propozycja techniczna zakłada jeden szkielet i osobne wymiary części ciała. Każda cecha stopniowo modyfikuje kilka wymiarów. Obliczaj wynik od zapisanej sylwetki bazowej, żeby cofnięcie punktów odtwarzało poprzedni wygląd, a kolejność ich przyznawania nie miała znaczenia.
+| Pozycja | Sylwetka | Siła | Zręczność | Żywotność |
+| --- | --- | ---: | ---: | ---: |
+| Góra | Kulturysta | 12 | 0 | 0 |
+| Prawa góra | Atleta | 6 | 6 | 0 |
+| Prawy dół | Akrobata | 0 | 12 | 0 |
+| Dół | Zapaśnik | 0 | 6 | 6 |
+| Lewy dół | Osiłek | 0 | 0 | 12 |
+| Lewa góra | Siłacz | 6 | 0 | 6 |
+| Środek | Wszechstronny | 4 | 4 | 4 |
+| Przed rozdaniem | Nowicjusz | 0 | 0 | 0 |
 
-| Przykład podziału punktów | Oczekiwany wygląd |
-| --- | --- |
-| 10 siły i 10 zręczności | Szerokie barki, wąska talia, mocne i sprężyste nogi |
-| 10 siły i 10 żywotności | Wysoki, masywny zawodnik z szeroką klatką i pasem |
-| 10 zręczności i 10 żywotności | Solidny tułów, dłuższe nogi i lżejsze ramiona niż u siłacza |
+Funkcja `proportions` oblicza wszystko od nowa po zmianie punktów. Najpierw zbiera równe trójki dla środka. Następnie łączy pozostałe punkty w pary dla mieszanej sylwetki. Reszta przypada jednej dominującej cesze. Niewydane punkty zachowują udział sylwetki początkowej. Wymiary ciała są średnią ważoną tych wzorów. Przy rozkładzie 7/4/1 otrzymujemy 3 części wszechstronnego, 6 części atlety i 3 części kulturysty.
 
-Budżet 20 punktów służy wyłącznie do porównania szkiców. Nie ustalono limitu cech, tempa rozwoju ani przeliczników. Do pierwszej próby proponujemy, by chwilowe premie z wyposażenia nie zmieniały budowy ciała.
+Przy ocenie następnej wersji porównaj nowicjusza z akrobatą po zasłonięciu etykiet. Akrobata ma wyższy pas, dłuższe nogi i smuklejszą talię. Po cofnięciu punktów postać wraca do poprzednich wymiarów.
 
 ## Wyposażenie i ruch
 
@@ -54,7 +67,7 @@ W pierwszej próbie warto oddzielić wymiary rysunku od reguł trafienia. Jeśli
 | Kondycja | Pula energii, tempo regeneracji, zadyszka | Kiedy opłaca się odpocząć zamiast zaatakować? |
 | Charyzma | Prowokacje, mimika, reakcja widowni i ceny | Co można uzyskać prowokacją i jak się przed nią bronić? |
 | Magia | Zaklęcia, zmiany wyglądu oczu lub znamiona | Jakie są koszty, ograniczenia i sposoby obrony? |
-| Kreator | Imię, kolor skóry, włosy, zarost, oczy i mimika | Które cechy wyglądu mają pozostać widoczne pod hełmem? |
+| Hełmy | Włosy, zarost i ozdoby przy nakryciu głowy | Które cechy wyglądu mają pozostać widoczne pod hełmem? |
 | Stan podczas walki | Rany, zadyszka, chwiejąca się postawa, uszkodzenia zbroi | Jak odróżnić niskie zdrowie od braku energii? |
 | Historia wojownika | Blizny, wybite zęby, tatuaże za turnieje | Które ślady zostają między walkami i czy gracz może je usunąć? |
 

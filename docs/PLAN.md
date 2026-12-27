@@ -4,19 +4,25 @@
 
 **Stan początkowy, 27 grudnia 2026 r.** Wybraliśmy wstępny kierunek wyglądu postaci. W repozytorium przed dodaniem dokumentacji znajdowały się wyłącznie materiały referencyjne. Poniżej jest proponowana kolejność prac. Puste pola oznaczają rzeczy do wykonania lub rozstrzygnięcia.
 
+**Kreator v1** działa jako osobny podgląd w przeglądarce. Nie wybraliśmy jeszcze docelowego silnika gry. [Uruchomienie i sterowanie](../README.md).
+
 ## 1. Jedna postać, różne sylwetki
 
 **Cel** — sprawdzić, czy gracz widzi skutki rozdania punktów, a sprzęt pasuje również w ruchu.
 
 - [ ] Wybrać platformę docelową i silnik. Dodać minimalny uruchamialny projekt oraz instrukcję startu.
 - [ ] Przygotować własną postać 2D z oddzielną głową, tułowiem, miednicą, dłońmi, stopami i zginanymi kończynami.
-- [ ] Dodać podgląd rozdzielania i cofania punktów siły, zręczności i żywotności. Zapewnić możliwość powrotu do wyglądu początkowego.
+- [x] Dodać podgląd rozdzielania i cofania punktów siły, zręczności i żywotności. Zapewnić możliwość powrotu do wyglądu początkowego.
 - [ ] Dodać przełączany zestaw wyposażenia z napierśnikiem, naramiennikiem, nagolennikami, mieczem i tarczą.
 - [ ] Przygotować stanie w gotowości, zamach, wykrok, trafienie, powrót do gardy i blok. Obejrzeć ruch w obie strony.
 
-### Krótka próba odbioru
+### Co można już sprawdzić
 
-1. Bez podpisów porównać start, trzy warianty po 20 punktów w jednej cesze oraz wariant mieszany 10 siły i 10 żywotności. Zwrócić szczególną uwagę na zręczność.
+W kreatorze wybierz portret, cofnij punkty i wybierz kolejno rogi sześciokąta oraz jego środek. Ta sama głowa powinna pasować do siedmiu różnych sylwetek. Zmień rozkład ręcznie i zapisz postać. Zamknij plik, otwórz go ponownie i sprawdź imię, wygląd i punkty w zapisanej postaci.
+
+### Pełna próba po dodaniu wyposażenia
+
+1. Bez podpisów porównać start, trzy warianty po 12 punktów w jednej cesze oraz wariant mieszany 6 siły i 6 żywotności. Zwrócić szczególną uwagę na zręczność.
 2. Na każdej sylwetce założyć ten sam komplet i wykonać cios oraz blok. Dłoń trzyma rękojeść, napierśnik nie zasłania głowy, elementy stykają się w stawach, a stopa podporowa nie ślizga się.
 3. Cofnąć wszystkie punkty. Rozdać je ponownie w odwrotnej kolejności. Postać o tych samych statystykach ma wyglądać tak samo.
 
@@ -43,11 +49,12 @@
 
 **Cel** — po pierwszej walce podjąć decyzję, której skutek da się odczuć w następnym starciu.
 
-- [ ] Kreator, imię i wygląd gladiatora. Ustalić liczbę punktów na start i przy awansie.
+- [x] Kreator, imię, wygląd, atrybuty, lokalny zapis i odczyt gladiatora. Pierwsza wersja przyjmuje 12 punktów na próbę.
+- [ ] Ustalić ostateczną liczbę punktów na start i przy awansie.
 - [ ] Doświadczenie, złoto, nagrody i konsekwencje porażki. Ustalić, czy można ponownie walczyć tym samym zawodnikiem.
 - [ ] Ekwipunek, porównanie przedmiotów i pierwszy sklep. Sprawdzić koszt noszenia ciężkiego sprzętu.
 - [ ] Drugi przeciwnik o odmiennej budowie i taktyce. Następnie pierwszy turniej z rozpoznawalnym mistrzem oraz nagrodą.
-- [ ] Zapis i odczyt postaci, punktów, wyposażenia, złota oraz postępu. Po wczytaniu kolejna walka powinna być dostępna bez ponownego odbierania nagrody.
+- [ ] Rozszerzyć zapis o wyposażenie, złoto oraz postęp rozgrywki. Po wczytaniu kolejna walka powinna być dostępna bez ponownego odbierania nagrody.
 
 ## 4. Dalsze decyzje
 
