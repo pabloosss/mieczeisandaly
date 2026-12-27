@@ -1,0 +1,120 @@
+[hidden]{display:none!important}
+/* Druga pula punktów i przejście na arenę */
+.pools{display:flex;gap:6rem;margin-top:8rem}
+.pools button{flex:1;height:38rem;border:2.5rem solid #4b210d;border-radius:10rem;background:#e7b56a;font-size:19rem;gap:8rem}
+.pools button[aria-pressed=true]{background:linear-gradient(#a4552c,#74381d);color:#fff2cc}
+.pools i{font:700 16rem/24rem var(--text);min-width:24rem;padding:0 4rem;border-radius:12rem;background:#ffd45e;color:#512509}
+.pools i:empty{display:none}
+.attributes .points{padding-top:4rem}
+.attributes .points strong{width:38rem;height:38rem}
+#stats{margin-top:0}
+#stats .stat{padding:5rem 0 8rem;row-gap:6rem}
+#skills{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;margin-bottom:10rem}
+#skills .stat{padding:4rem 0 7rem;row-gap:5rem}
+#skills .stat strong{font-size:21rem;line-height:1;padding-top:3rem}
+#skills .stat small{display:block;font:700 13rem/1.1 var(--text);letter-spacing:-.2rem;color:#8e4d27}
+.bar{grid-template-columns:repeat(var(--size,12),1fr)}
+.attributes .bodytype{margin:4rem 0 10rem}
+.finish{display:flex;gap:10rem}
+.finish #save{width:62rem}
+.finish #save svg{margin:0}
+.finish #fight{flex:1;width:auto}
+
+/* Arena */
+body.fighting #app{display:none}
+#arena{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e9b45f;overflow:hidden}
+#scene{grid-area:1/1;width:100%;height:100%;display:block}
+.bare .kit{display:none}
+.fighter.out .eyes{animation:none;transform:scaleY(.07)}
+.hud{grid-area:1/1;z-index:2;align-self:start;display:grid;grid-template-columns:400rem 1fr 400rem;gap:18rem;padding:16rem 22rem;width:100%;max-width:1400rem;justify-self:center;pointer-events:none}
+.card{display:grid;grid-template-columns:78rem 1fr;gap:3rem 10rem;align-items:center;background:linear-gradient(#7c401fe8,#522714e8);border:3rem solid #35170c;box-shadow:inset 0 0 0 2rem #f8b451,0 4rem 0 #3f1c0c;border-radius:16rem;color:#fff4d5;padding:9rem 14rem 10rem 10rem;transition:box-shadow .2s}
+.card.active{box-shadow:inset 0 0 0 3rem #fff0a4,0 4rem 0 #3f1c0c,0 0 18rem 5rem #ffe27c}
+.card .portrait{width:76rem;height:76rem;grid-row:1/3}
+.card h3{margin:0;font:700 23rem/1.15 var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3rem}
+.card h3 small{font:700 14rem var(--text);color:#ffd891;margin-left:7rem}
+.meters{display:grid;gap:4rem}
+.meter{position:relative;height:19rem;border:2rem solid #2b120a;border-radius:7rem;background:#2d1510;overflow:hidden}
+.meter i{position:absolute;inset:0;transform-origin:left;transition:transform .35s;background:var(--c);box-shadow:inset 0 4rem #ffffff45}
+.meter span{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 8rem;font:700 13rem/15rem var(--text);text-shadow:0 1rem 1rem #000}
+.meter.hp{--c:#d8392a}.meter.armor{--c:#8294a3;height:15rem}.meter.armor span{font-size:12rem;line-height:11rem}.meter.energy{--c:#d79a1c}
+.foe{grid-template-columns:1fr 78rem}
+.foe .portrait{grid-column:2;grid-row:1/3}
+.foe .portrait svg{transform:scaleX(-1)}
+.foe h3,.foe .meters{grid-column:1}
+.status{display:flex;gap:6rem;grid-column:1/-1;min-height:0;flex-wrap:wrap}
+.status b{font:700 13rem/1.2 var(--text);border-radius:8rem;padding:3rem 8rem;background:#fff0b9;color:#55240d}
+.center{display:flex;flex-direction:column;align-items:center;gap:9rem}
+.crowd{width:min(100%,330rem);text-align:center;color:#4a1e0b;font:700 17rem/1.2 var(--text);text-shadow:0 1rem #ffffff70}
+.crowd div{height:18rem;margin:3rem 0;border:3rem solid #35170c;border-radius:9rem;background:linear-gradient(90deg,#5d9a4d 0 15%,#a3bd69 15% 35%,#fbe5ac 35% 65%,#e5935a 65% 85%,#c23f28 85%);position:relative}
+.crowd i{position:absolute;top:50%;left:50%;width:16rem;height:28rem;margin:-14rem -8rem;border:3rem solid #35170c;border-radius:6rem;background:#fff6cf;transition:left .4s}
+.crowd small{font-size:14rem}
+#leave{pointer-events:auto;font-size:16rem;padding:6rem 16rem}
+#banner{grid-area:1/1;z-index:3;place-self:center;margin:0;transform:translateY(-30rem) scale(.8);opacity:0;pointer-events:none;text-align:center;font:700 56rem/1.1 var(--label);color:#fff3c6;-webkit-text-stroke:9rem #4a170a;paint-order:stroke fill;transition:opacity .18s,transform .25s;max-width:94vw}
+#banner.on{opacity:1;transform:translateY(-30rem)}
+#banner small{display:block;font-size:26rem}
+.deck{grid-area:2/1;z-index:2;border-radius:20rem 20rem 0 0;border-bottom:0;padding:13rem 20rem 15rem;box-shadow:inset 0 0 0 3rem #c17635,inset 0 0 0 5rem #ffe89c,0 -4rem 14rem #38160b4a}
+.report{display:flex;align-items:center;justify-content:center;gap:16rem;max-width:1330rem;margin:0 auto 7rem;min-height:26rem}
+#log{margin:0;flex:1;font:700 18rem/1.2 var(--text);color:#5c2a10}
+#gap{font:700 16rem/1.2 var(--text);background:#7b3d1d;color:#fff0c1;padding:5rem 12rem;border-radius:9rem;white-space:nowrap}
+#moves{display:flex;justify-content:center;gap:12rem}
+.group{display:flex;gap:4rem;padding:0 9rem 0 0;border-right:2rem solid #b6753570}
+.group:last-child{border:0;padding:0}
+.move{position:relative;flex-direction:column;width:81rem;height:94rem;gap:1rem;border:2.5rem solid #4b210d;border-radius:12rem;background:linear-gradient(#fff3c0,#ffcf77 62%,#e79b41);box-shadow:0 3rem 0 #6b3212,inset 0 0 0 1.5rem #ffe9a6;padding:4rem 1rem}
+.move svg{width:37rem;height:37rem}
+.move strong{font:700 14rem/1.1 var(--text);letter-spacing:-.4rem;white-space:nowrap}
+.move small{display:flex;align-items:center;justify-content:center;gap:5rem;font:700 13.5rem/1.1 var(--text);color:#8a3a14}
+.move small span{display:inline-flex;align-items:center;color:#6b4300}
+.move small svg{width:13rem;height:13rem}
+.move[aria-disabled=true]{filter:grayscale(.75);opacity:.5;cursor:default}
+.waiting .move{pointer-events:none}
+.waiting .move:not([aria-disabled=true]){opacity:.72}
+#result{position:absolute;z-index:5;left:50%;top:45%;transform:translate(-50%,-50%);width:560rem;max-width:94vw;padding:30rem 34rem;text-align:center;animation:open .25s ease-out}
+#result h2{font-size:44rem}
+#result p{font:700 19rem/1.35 var(--text);margin:10rem 0 18rem}
+#result .dialogActions{flex-wrap:wrap}
+#result .action{font-size:21rem;padding:5rem 8rem 0;flex:1 1 40%;white-space:nowrap}
+.float{font:700 34px/1 var(--label);fill:#fff6d3;stroke:#3a130a;stroke-width:7px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.speech text{font:700 19px var(--text);fill:#35190e;text-anchor:middle}
+.fans{animation:bob 1.5s ease-in-out infinite}
+.fans:nth-child(2n){animation-delay:-.5s}.fans:nth-child(3n){animation-delay:-1s}
+.wild .fans{animation-duration:.42s;animation-name:hop}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+@keyframes hop{50%{transform:translateY(-9px)}}
+@media(max-aspect-ratio:6/5),(max-height:540px) and (orientation:landscape){
+ .pools{margin-top:0}
+ .pools button{height:42rem}
+ .bodytype#shape{margin:2rem auto 7rem}
+ .finish #save{width:54rem}
+}
+@media(max-aspect-ratio:6/5){
+ .hud{grid-template-columns:1fr 1fr;gap:7rem;padding:7rem}
+ .card,.foe{grid-template-columns:1fr;padding:7rem 9rem 8rem;border-radius:12rem}
+ .card .portrait{display:none}
+ .card h3{font-size:20rem}
+ .card h3 small{display:none}
+ .center{grid-row:2;grid-column:1/-1;flex-direction:row;justify-content:center;gap:12rem}
+ .crowd{width:290rem;font-size:15rem}
+ .crowd div{height:15rem}.crowd i{height:24rem;margin-top:-12rem}
+ #leave{min-height:44rem}
+ .meter{height:21rem}.meter span{font-size:15rem;line-height:17rem}
+ .meter.armor{height:18rem}.meter.armor span{font-size:14rem;line-height:14rem}
+ .deck{padding:12rem 10rem 14rem}
+ .report{min-height:44rem;gap:9rem}
+ #log{font-size:17rem}#gap{font-size:15rem;padding:5rem 8rem}
+ #moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6rem 5rem}
+ .group{display:contents}
+ .move{width:auto;height:86rem}
+ .move strong{font-size:15rem;letter-spacing:-.6rem}.move small{font-size:15rem}
+ #banner{font-size:40rem}#banner small{font-size:21rem}
+}
+@media(max-height:540px) and (min-aspect-ratio:6/5){
+ .hud{max-width:none;padding:8rem 12rem;grid-template-columns:350rem 1fr 350rem}
+ .card h3{font-size:21rem}.meter span{font-size:15rem}
+ .deck{padding:8rem 10rem 9rem}
+ .report{margin-bottom:4rem;max-width:none}
+ #log,#gap{font-size:18rem}
+ #moves{gap:5rem}.group{padding-right:5rem;gap:3rem}
+ .move{height:92rem;width:auto;flex:1 1 78rem;min-width:76rem}
+ .move strong{font-size:15.5rem;letter-spacing:-.8rem}.move small{font-size:16rem}
+ .crowd small{display:none}
+}

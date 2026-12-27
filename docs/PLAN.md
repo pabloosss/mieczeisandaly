@@ -4,20 +4,20 @@
 
 **Stan początkowy, 27 grudnia 2026 r.** Wybraliśmy wstępny kierunek wyglądu postaci. W repozytorium przed dodaniem dokumentacji znajdowały się wyłącznie materiały referencyjne. Poniżej jest proponowana kolejność prac. Puste pola oznaczają rzeczy do wykonania lub rozstrzygnięcia.
 
-**Kreator** działa jako osobny podgląd w przeglądarce. Nie wybraliśmy jeszcze docelowego silnika gry. [Uruchomienie i sterowanie](../README.md).
+**Kreator i walka** działają w przeglądarce bez dodatkowego silnika, na JavaScripcie i SVG. Docelowa platforma wydania pozostaje otwarta. [Uruchomienie i sterowanie](../README.md).
 
 ## 1. Jedna postać, różne sylwetki
 
 **Cel** — sprawdzić, czy gracz widzi skutki rozdania punktów, a sprzęt pasuje również w ruchu.
 
 - [ ] Wybrać platformę docelową i silnik. Dodać minimalny uruchamialny projekt oraz instrukcję startu.
-- [ ] Przygotować własną postać 2D z oddzielną głową, tułowiem, miednicą, dłońmi, stopami i zginanymi kończynami.
+- [x] Przygotować własną postać 2D z oddzielną głową, tułowiem, miednicą, dłońmi, stopami i zginanymi kończynami.
 - [x] Dodać podgląd rozdzielania i cofania punktów siły, zręczności i żywotności. Zapewnić możliwość powrotu do wyglądu początkowego.
 - [x] Umożliwić tworzenie gladiatora od zera bez gotowych postaci, losowania wyglądu i automatycznego podziału punktów.
 - [x] Dodać galerię wariantów jednej cechy, zbliżenie twarzy i historię zmian.
 - [x] Udostępnić przymiarkę napierśnika, naramiennika, nagolenników i sandałów dopasowanych do sylwetki podczas oddychania.
-- [ ] Dodać miecz, tarczę i mocowania wyposażenia do ruchu w walce.
-- [ ] Przygotować stanie w gotowości, zamach, wykrok, trafienie, powrót do gardy i blok. Obejrzeć ruch w obie strony.
+- [x] Dodać miecz, tarczę i mocowania wyposażenia do ruchu w walce.
+- [x] Przygotować stanie w gotowości, zamach, wykrok, trafienie, powrót do gardy i blok. Obejrzeć ruch w obie strony.
 
 ### Co można już sprawdzić
 
@@ -36,7 +36,7 @@
 
 ## 2. Pierwszy pojedynek
 
-**Cel** — rozegrać od początku do końca starcie z jednym przeciwnikiem na jednej arenie. Ustaliliśmy walkę turową, osiem atrybutów i rozwój bez drzewka talentów. [Zasady walki i lista akcji](WALKA.md) opisują docelowy zakres. Poniżej są propozycje do pierwszej próby. Implementacja jest przed nami.
+**Cel** — rozegrać od początku do końca starcie z jednym przeciwnikiem na jednej arenie. Ustaliliśmy walkę turową, osiem atrybutów i rozwój bez drzewka talentów. [Zasady walki i lista akcji](WALKA.md) opisują docelowy zakres. Pierwsza wersja działa. Tabela pokazuje pytania, na które trzeba odpowiedzieć, grając.
 
 | Decyzja | Wariant na początek | Co sprawdzić |
 | --- | --- | --- |
@@ -47,14 +47,17 @@
 | Zachowanie rywala | Podejdź, jeśli jesteś za daleko. Przy braku energii odpocznij. W zwarciu reaguj na stan walki. | Czy rywal potrafi wygrać i czy nie powtarza bez końca bloku lub odpoczynku? |
 | Koniec starcia | Przy zerowym zdrowiu przerwać turę i pokazać wynik oraz rewanż. | Czy po rozstrzygnięciu nie dochodzi do dodatkowego ciosu? |
 
-- [ ] Ustalić pulę punktów dla ośmiu atrybutów i sposób wczytywania starszych postaci z trzema cechami.
-- [ ] Sprawdzić skok, szarżę oraz odepchnięcie przy różnych odległościach.
-- [ ] Dodać prowokację, reakcje widowni, zaklęcia i mikstury.
-- [ ] Ustalić liczby próbne dla zdrowia, energii, kosztów akcji, obrażeń i redukcji. Zapisać je w jednym miejscu.
-- [ ] Zbudować reguły walki i przeciwnika. Rozliczać jedną akcję dokładnie raz, niezależnie od tempa animacji.
-- [ ] Pokazać zdrowie i energię obu stron, aktywną turę, dystans, koszt i przewidywany skutek akcji. Wyjaśnić niedostępną akcję.
-- [ ] Dodać reakcje na trafienie, blok, wyczerpanie, porażkę i zwycięstwo. Zsynchronizować efekt trafienia z chwilą kontaktu broni.
-- [ ] Sprawdzić wygraną, przegraną i rewanż. Powtórzyć walkę dwiema różnymi sylwetkami i ocenić, czy opłaca się zmienić taktykę.
+- [x] Ustalić próbną pulę punktów dla ośmiu atrybutów i sposób wczytywania starszych postaci z trzema cechami.
+- [x] Dodać skok, szarżę oraz odepchnięcie przy różnych odległościach.
+- [x] Dodać prowokację, reakcje widowni, zaklęcia i mikstury.
+- [x] Ustalić liczby próbne dla zdrowia, energii, kosztów akcji, obrażeń i redukcji. Zapisać je w jednym miejscu.
+- [x] Zbudować reguły walki i przeciwnika. Rozliczać jedną akcję dokładnie raz, niezależnie od tempa animacji.
+- [x] Pokazać zdrowie i energię obu stron, aktywną turę, dystans, koszt i przewidywany skutek akcji. Wyjaśnić niedostępną akcję.
+- [x] Dodać reakcje na trafienie, blok, wyczerpanie, porażkę i zwycięstwo. Zsynchronizować efekt trafienia z chwilą kontaktu broni.
+- [x] Sprawdzić wygraną, przegraną i rewanż (`node tests/arena.cjs`).
+- [ ] Powtórzyć walkę dwiema różnymi sylwetkami i ocenić, czy opłaca się zmienić taktykę.
+
+**Jak sprawdzić.** Stwórz postać, kliknij **Na arenę!** i spróbuj uderzyć z daleka. Gra powinna podać powód odmowy. Podejdź lub zaszarżuj, porównaj trzy ciosy, wyczerp energię i odpocznij. Wygraj, zagraj rewanż i przejdź do następnego rywala.
 
 ## 3. Powód, by wrócić na arenę
 
@@ -64,7 +67,8 @@
 - [ ] Ustalić ostateczną liczbę punktów na start i przy awansie.
 - [ ] Doświadczenie, złoto, nagrody i konsekwencje porażki. Ustalić, czy można ponownie walczyć tym samym zawodnikiem.
 - [ ] Ekwipunek, porównanie przedmiotów i pierwszy sklep. Sprawdzić koszt noszenia ciężkiego sprzętu.
-- [ ] Drugi przeciwnik o odmiennej budowie i taktyce. Następnie pierwszy turniej z rozpoznawalnym mistrzem oraz nagrodą.
+- [x] Kolejni przeciwnicy o odmiennej budowie, broni i taktyce.
+- [ ] Pierwszy turniej z rozpoznawalnym mistrzem oraz nagrodą.
 - [ ] Rozszerzyć zapis o wyposażenie, złoto oraz postęp rozgrywki. Po wczytaniu kolejna walka powinna być dostępna bez ponownego odbierania nagrody.
 
 ## 4. Dalsze decyzje

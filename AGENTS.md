@@ -15,7 +15,8 @@ Zacznij od [modelu gladiatora](docs/GLADIATOR.md), [ustaleń o walce](docs/WALKA
 - Zachowaj tworzenie postaci od zera. Gracz sam wybiera wygląd i rozdziela punkty. Galeria pokazuje warianty jednej cechy, a sześciokąt tylko obrazuje wynik. Zachowaj odczyt wcześniejszych zapisów.
 - Pliki źródłowe są w `kreator/`. Po ich zmianie odtwórz `Kreator_gladiatora.html` poleceniem `python3 kreator/pakuj.py` z katalogu głównego. Zapisuj źródła i zgodną z nimi wersję do pobrania razem. [Instrukcja testu](README.md#sprawdzenie-po-zmianach).
 - Pierwszy pojedynek ma być turowy. Uwzględnij dystans, energię, różne rodzaje ciosów, prowokacje, magię i widownię. Rozwój opiera się na ośmiu atrybutach bez drzewka talentów. Szczegóły i nierozstrzygnięte kwestie są w [zasadach walki](docs/WALKA.md).
-- W kreatorze działają trzy cechy sylwetki i próbna pula 12 punktów. Nie przenoś automatycznie tej puli na osiem atrybutów. Docelowy podział i koszty akcji wymagają ustalenia przy pracach nad walką.
+- Budowa ma próbną pulę 12 punktów, a pięć cech walki osobną pulę 10. Liczby walki zmieniaj tylko w `kreator/rules.js` i aktualizuj tabelę w [zasadach](docs/WALKA.md). Arena odtwarza zdarzenia z zasad i sama nie zmienia wyniku.
+- Po stworzeniu postaci gracz trafia od razu na arenę. Zachowaj to przejście. Po zmianach w walce uruchom `node tests/zasady.cjs` i `node tests/arena.cjs`.
 
 ## Jak zapisywać ustalenia
 

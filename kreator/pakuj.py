@@ -20,7 +20,8 @@ def build(dest):
         css = css.replace(name, inline(name, "font/woff"))
         css += "\n/*\n" + text(font + "-OFL.txt") + "\n*/"
     page = page.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '\n</style>')
-    for js in ["face.js", "body.js", "creator.js"]:
+    page = page.replace('<link rel="stylesheet" href="arena.css">', '<style>\n' + text("arena.css") + '\n</style>')
+    for js in ["rules.js", "rivals.js", "face.js", "body.js", "fighter.js", "creator.js", "arena.js"]:
         page = page.replace(f'<script src="{js}"></script>', '<script>\n' + text(js) + '\n</script>')
     dest.write_text(page, encoding="utf-8")
 

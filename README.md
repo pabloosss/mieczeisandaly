@@ -2,7 +2,7 @@
 
 Robocza nazwa projektu. Tworzymy własną grę o walkach na arenie. Chcemy, by po sylwetce rywala można było odgadnąć, w co inwestował punkty, nawet gdy ma na sobie zbroję.
 
-**Pierwszy działający element to [kreator gladiatora](kreator/index.html).** Można tworzyć i zapisywać postacie oraz przymierzyć zbroję. Walka i ekwipunek gracza pozostają w planie.
+**Działa [kreator gladiatora](kreator/index.html) i walka turowa na arenie.** Po stworzeniu postaci przycisk **Na arenę!** od razu zaczyna pojedynek. Na liście czeka czterech rywali. Nagrody, rozwój między walkami i sklep pozostają w planie.
 
 ## Uruchomienie
 
@@ -18,18 +18,35 @@ Otwórz lokalnie `kreator/index.html` w aktualnej przeglądarce z włączonym Ja
 
 1. Wpisz imię w pustym polu pod gladiatorem. Przy starcie i po wybraniu **Nowa postać** widzisz łysego gladiatora z neutralną miną, bez zarostu i dodatków.
 2. Wybierz kolor skóry, fryzurę, zarost, minę, dodatek i kolor przepaski. Kolor włosów i kolor zarostu ustawiasz osobno. Kliknij nazwę między strzałkami, żeby porównać warianty na swojej postaci. Lupa przy imieniu przybliża twarz.
-3. Rozdaj 12 wolnych punktów między siłę, zręczność i żywotność. Każda cecha zaczyna od zera. Przyciski **+** i **−** zmieniają ją o jeden punkt. Strzałka przy liczniku cofa cały podział. Sześciokąt pokazuje wynik na bieżąco.
+3. W zakładce **Budowa** rozdaj 12 wolnych punktów między siłę, zręczność i żywotność, a w zakładce **Walka** 10 punktów między atak, obronę, charyzmę, kondycję i magię. Każda cecha zaczyna od zera. Przyciski **+** i **−** zmieniają ją o jeden punkt. Strzałka przy liczniku cofa cały podział. Sześciokąt pokazuje wynik na bieżąco.
 4. Kliknij ikonę napierśnika przy imieniu i zmień atrybuty. Pancerz dopasowuje się do sylwetki. To przymiarka, którą możesz wyłączyć tym samym przyciskiem.
 5. Użyj **Cofnij** lub strzałki w prawo, żeby cofnąć albo ponowić ostatnią zmianę. Działają też **Ctrl+Z** i **Ctrl+Y**. W polu imienia tymi skrótami steruje przeglądarka.
-6. Kliknij **Zapisz postać**. W **Moich postaciach** możesz wczytać lub usunąć zapis i zacząć nową postać. Po wczytaniu możesz zaktualizować zapis albo zachować kopię.
+6. Kliknij **Na arenę!**, żeby zapisać postać i od razu walczyć. Przycisk z haczykiem tylko zapisuje postać. W **Moich postaciach** możesz wczytać lub usunąć zapis i zacząć nową postać. Po wczytaniu możesz zaktualizować zapis albo zachować kopię.
 
-Na telefonie przełączaj się między zakładkami **Wygląd** i **Atrybuty**. Przycisk zapisu jest pod atrybutami. Zapisy z poprzedniej wersji kreatora pozostają dostępne.
+Na telefonie przełączaj się między zakładkami **Wygląd** i **Atrybuty**. Przyciski zapisu i wejścia na arenę są pod atrybutami. Zapisy z poprzedniej wersji kreatora pozostają dostępne.
+
+### Na arenie
+
+Ty i rywal wykonujecie po jednej akcji na zmianę. Wybierz akcję przyciskiem na dole. Widać na nim szansę powodzenia i koszt energii. Najedź na przycisk, żeby zobaczyć obrażenia i działanie. Wyszarzona akcja po kliknięciu wyjaśnia, czego brakuje. [Pełne zasady](docs/WALKA.md).
+
+| Klawisz | Akcja | Klawisz | Akcja |
+| --- | --- | --- | --- |
+| ← → | Cofnij się, podejdź | B, O | Blok, odpoczynek |
+| ↑, Q | Skok, szarża | P, T | Prowokacja, porwanie tłumu |
+| 1, 2, 3 | Cios szybki, zwykły, mocny | Z, X, C | Kula ognia, leczenie, mikstura |
+| 4 | Odepchnięcie | | |
+
+Po wygranej możesz zmierzyć się z następnym rywalem. Kolejność rywali zaczyna się od nowa po powrocie do kreatora.
+
+### Zapisy
 
 Zapisy są lokalne. Wracaj do tego samego pliku w tej samej przeglądarce i profilu. Przeniesienie pliku, wyczyszczenie danych przeglądarki lub tryb prywatny mogą spowodować utratę dostępu do zapisów.
 
 ## Sprawdzenie po zmianach
 
-Przy zainstalowanych Node.js, pakiecie `playwright` i jego przeglądarce Chromium uruchom `node tests/kreator.cjs`. Aby sprawdzić wersję jednoplikową, podaj jej ścieżkę jako argument, np. `node tests/kreator.cjs Kreator_gladiatora.html`. Test uruchamia osobny profil i sprawdza ręczny wybór wyglądu, historię zmian, podział punktów, przymiarkę, widok mobilny i zapis postaci. Do samej gry te narzędzia są zbędne.
+Przy zainstalowanych Node.js, pakiecie `playwright` i jego przeglądarce Chromium uruchom `node tests/kreator.cjs`. Aby sprawdzić wersję jednoplikową, podaj jej ścieżkę jako argument, np. `node tests/kreator.cjs Kreator_gladiatora.html`. Test uruchamia osobny profil i sprawdza ręczny wybór wyglądu, historię zmian, podział punktów, przymiarkę, widok mobilny i zapis postaci.
+
+`node tests/zasady.cjs` sprawdza same zasady walki i nie potrzebuje przeglądarki. `node tests/arena.cjs` przechodzi z kreatora na arenę i rozgrywa walki ze wszystkimi rywalami na trzech rozmiarach ekranu. Też przyjmuje ścieżkę wersji jednoplikowej. Do samej gry te narzędzia są zbędne.
 
 ## Gdzie zacząć
 
@@ -42,6 +59,6 @@ Przy zainstalowanych Node.js, pakiecie `playwright` i jego przeglądarce Chromiu
 
 ## Następny cel
 
-Następny etap to [pierwszy pojedynek turowy](docs/WALKA.md). Chcemy sprawdzić, jak ten sam zestaw wyposażenia układa się podczas ciosu i bloku na każdej z sylwetek. W kreatorze działają trzy cechy sylwetki. Do walki planujemy osiem atrybutów, bez drzewka talentów.
+[Pojedynek turowy](docs/WALKA.md) działa. Następny etap to [powód, by wrócić na arenę](docs/PLAN.md#3-powód-by-wrócić-na-arenę): doświadczenie, złoto i sklep po wygranej walce.
 
 Docelowy przebieg rozgrywki do sprawdzenia to stworzenie gladiatora, walka, nagroda, rozwój lub zakup sprzętu i kolejne starcie z trudniejszym rywalem.

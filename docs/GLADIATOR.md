@@ -8,11 +8,12 @@ Po otwarciu [kreatora](../kreator/index.html) i po wybraniu **Nowa postać** pol
 
 Gracz sam wybiera kolor skóry, fryzurę, kolor włosów, zarost, kolor zarostu, minę, dodatek i kolor przepaski. Usunięto gotowe postacie i losowanie wyglądu. Sylwetka zmienia się z każdym przydzielonym punktem, a wybrane szczegóły wyglądu pozostają bez zmian. Kliknięcie nazwy między strzałkami otwiera galerię wybranej cechy. Każda miniatura pokazuje tego samego gladiatora z jedną zmianą. Dostępnych jest 9 fryzur, 8 opcji zarostu, 8 min i 7 opcji dodatków. Gracz może wybrać m.in. fryzurę „Wicher”, podkręcone wąsy, przepaskę na oko albo barwy wojenne w kolorze tkaniny przy pasie.
 
-Lupa przybliża twarz. Zmiana atrybutów przywraca pełny widok. Przejście między sylwetkami trwa 190 ms i uwzględnia systemowe ograniczenie animacji. W podglądzie gladiator oddycha i mruga. Szkielet do walki pozostaje do wykonania.
+Lupa przybliża twarz. Zmiana atrybutów przywraca pełny widok. Przejście między sylwetkami trwa 190 ms i uwzględnia systemowe ograniczenie animacji. W podglądzie gladiator oddycha i mruga. Na arenie ten sam gladiator ma stawy i pozy walki.
 
 Historia przechowuje do 80 zmian bieżącej postaci. Cofnięcie całego podziału punktów to jeden krok. Wczytanie postaci lub rozpoczęcie nowej czyści historię. Jeśli gracz ma niezapisane zmiany, kreator pyta o ich porzucenie przed przełączeniem postaci. Zbliżenie i przymiarka służą wyłącznie do podglądu.
 
 - [body.js](../kreator/body.js) wyznacza proporcje i rysuje tułów oraz kończyny w SVG.
+- [fighter.js](../kreator/fighter.js) składa z tych części zawodnika ze stawami, bronią i pozami walki.
 - [face.js](../kreator/face.js) rysuje głowę i jej elementy.
 - [creator.js](../kreator/creator.js) obsługuje wygląd, punkty i zapisy w `localStorage` pod kluczem `gladiatorzy.creator.v1`. Odczytuje także postacie zapisane w poprzedniej wersji.
 
@@ -26,7 +27,7 @@ Na szkicu wojownik stoi przodem z lekko rozstawionymi nogami. Ma prosty czarny k
 
 ## Trzy cechy sylwetki
 
-Te cechy sterują obecnym rysunkiem. [Plan walki](WALKA.md#atrybuty) obejmuje też atak, obronę, kondycję, charyzmę i magię. Ich wpływ na wygląd pozostaje otwarty.
+Te cechy sterują obecnym rysunkiem. [Zasady walki](WALKA.md#atrybuty) obejmuje też atak, obronę, kondycję, charyzmę i magię. Ich wpływ na wygląd pozostaje otwarty.
 
 | Cecha | Co gracz powinien zauważyć | Proponowana korzyść w walce |
 | --- | --- | --- |
@@ -57,7 +58,7 @@ Przy ocenie następnej wersji porównaj nowicjusza z akrobatą po zasłonięciu 
 
 **Działa w kreatorze.** Przycisk z napierśnikiem włącza lub wyłącza przymiarkę. Napierśnik ze skrzydłami i jeden naramiennik zmieniają kształt razem z tułowiem i poruszają się przy oddychaniu. Wymiary nagolenników i sandałów zależą od nóg. Kamień na piersi przyjmuje kolor przepaski. Przymiarka pozostawia punkty bez zmian i nie dodaje graczowi przedmiotu.
 
-**Do przygotowania na potrzeby walki.** Każdy element ma mieć własne mocowanie. Punkty zaczepienia powinny podążać za stawami. Dopasowanie pancerza powinno zachować rozpoznawalny kształt i ornamenty przedmiotu.
+**Działa na arenie.** Miecz, topór, włócznia, tarcza, naramiennik, karwasze, nagolenniki i sandały podążają za stawami. Po utracie pancerza napierśnik, naramiennik i nagolenniki znikają. Hełmów jeszcze nie ma. Dopasowanie pancerza powinno zachować rozpoznawalny kształt i ornamenty przedmiotu.
 
 | Element | Co kontrolować podczas ruchu |
 | --- | --- |

@@ -24,7 +24,8 @@ function proportions(points) {
   return {dims, weights, left, label};
 }
 
-function drawBody(look, dims, armored=false) {
+// rig=true zwraca osobne części dla zawodnika ze stawami (fighter.js).
+function drawBody(look, dims, armored=false, rig=false) {
   const [height,leg,chest,waist,belly,arm,thigh,neck]=dims;
   const {skin,shade,fabric,fold,beltColor}=look;
   const foot=490, head=foot-height+40, belt=foot-leg, chin=head+38;
@@ -132,7 +133,8 @@ function drawBody(look, dims, armored=false) {
         L${outside-14} ${hem-6}Q${crest+9} 10 ${inside+2} 15Z`,copper,'none')
       +line(`M${crest-6} 6q12 -1 19 9`,3.3,gleam)
       +stud(inside+11,hem-8,3.8);
-    return strap+'<g transform="scale(-1 1)">'+pad+'</g>';
+    const flipped='<g transform="scale(-1 1)">'+pad+'</g>';
+    return rig ? {strap, pad:flipped} : strap+flipped;
   }
 
   function greave(){
@@ -152,6 +154,15 @@ function drawBody(look, dims, armored=false) {
         L${outer-1} ${knee+12}L${spread} ${knee+19}L${inner+1} ${knee+12}Z`,gold,'#1e1110',3.5)
       +path(`M${spread} ${knee-4}l7 9 -7 8 -7 -8Z`,copper,'none');
     return boot+plate;
+  }
+  if(rig){
+    const trunk=path(`M-1 -19H${neck}L${neck+1} 1Q${neck+8} 6 ${chest*.82} 11
+       Q${chest+5} 14 ${chest+2} ${pit*.7}L${chest-2} ${pit}
+       C${chest*.92+belly*.45} ${pit+15} ${waist+belly} ${t-27} ${waist} ${t+8}L-1 ${t+8}`)
+      +tint(`M${chest*.92-3} ${pit+1}Q${waist+belly-9} ${t*.78} ${waist-4} ${t}L${waist-1} ${t}Q${waist+belly+1} ${t*.76} ${chest-4} ${pit+1}Z
+        M1 ${pit+3}Q${.46*chest} ${pit+21} ${chest-4} ${pit-4}Q${.67*chest} ${pit+29} 1 ${pit+3}`)
+      +line(`M0 ${pit-5}C4 ${pit+14} ${pec+5} ${pit+18} ${pec-3} ${pit-9}`,3.5);
+    return {trunk:twin(trunk)+midriff, cuirass:cuirass(), shoulder:shoulder(), cloth, t, pit, edge};
   }
   return `<g stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="0" cy="${foot+2}" rx="${spread+51}" ry="9" fill="#6a3017" opacity=".34"/>
