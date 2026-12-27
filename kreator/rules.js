@@ -71,7 +71,10 @@ const Walka = (() => {
     return weapons[a.weapon].dmg.map(n => Math.max(1, Math.round((n+a.str+a.agi*.4)*m)));
   }
   const fireDamage = f => [10+2*f.mag, 14+2*f.mag];
-  const tauntChance = (s,who) => clamp(50+5*(s.f[who].cha-s.f[1-who].cha)+5*support(s,who), 10, 95);
+  // Słowa omijają pancerz i mogą dobić rywala.
+  const tauntDamage = f => [2+Math.round(f.cha*.6), 4+Math.round(f.cha*.9)];
+  // Ta sama sztuczka dwa razy z rzędu działa słabiej.
+  const tauntChance = (s,who) => clamp(50+4*(s.f[who].cha-s.f[1-who].cha)+5*support(s,who)-(s.f[who].lastAction==='taunt' ? 15 : 0), 10, 80);
   const pushFields = (a,d) => clamp(2+Math.floor((a.str-d.str)/4), 1, 4);
 
   // Powód niedostępności albo pusty tekst.
@@ -98,7 +101,7 @@ const Walka = (() => {
       const a=s.f[who], def=actions[id], o={id, ...def, reason:blocked(s,who,id)};
       if (def.aim) { o.chance=hitChance(s,who,id); o.damage=damage(s,who,id); }
       if (id==='fire') { o.chance=100; o.damage=fireDamage(a); }
-      if (id==='taunt') o.chance=tauntChance(s,who);
+      if (id==='taunt') { o.chance=tauntChance(s,who); o.damage=tauntDamage(a); }
       if (id==='rest') o.gain=restGain(a);
       if (id==='heal') o.gain=healGain(a);
       if (id==='potion') o.gain=40;
@@ -163,9 +166,9 @@ const Walka = (() => {
       a.energy+=gain; a.open=true; cheer(-4);
       events.push({type:'rest', who, gain});
     } else if (id==='taunt') {
-      const hit=roll(tauntChance(s,who)), drain=hit ? Math.min(d.energy, 9+a.cha) : 0;
+      const hit=roll(tauntChance(s,who)), drain=hit ? Math.min(d.energy, 5) : 0;
       if (hit) { d.angry=true; d.blocking=false; d.energy-=drain; cheer(8); } else cheer(-4);
-      events.push({type:'taunt', who, hit, drain});
+      events.push({type:'taunt', who, hit, drain, ...(hit ? wound(between(tauntDamage(a)), true) : {})});
     } else if (id==='cheer') { const n=16+3*a.cha; cheer(n); events.push({type:'cheer', who, gain:n}); }
     else if (id==='fire') { a.uses.fire--; cheer(8); events.push({type:'fire', who, hit:true, ...wound(between(fireDamage(a)), true)}); }
     else if (id==='heal') {
@@ -205,7 +208,7 @@ const Walka = (() => {
       if (o.id==='back') n=gap<reach(a) ? 11 : low&&near ? 5 : -10;
       if (o.id==='rest') n=low ? (gap>2?26:16) : a.energy<a.maxEnergy*.55&&gap>2 ? 12 : -20;
       if (o.id==='block') n=near&&a.lastAction!=='block' ? 7+(a.hp<a.maxHp*.35?4:0) : -20;
-      if (o.id==='taunt') n=a.lastAction==='taunt' ? -5 : 4+a.cha*1.2;
+      if (o.id==='taunt') n+=(o.chance>45&&o.damage[0]>=d.hp ? 20 : 0) + (a.lastAction==='taunt' ? -4 : 3);
       if (o.id==='cheer') n=favour(s,who)>=70||a.lastAction==='cheer' ? -10 : 2+a.cha;
       if (o.id==='heal') n=a.hp<a.maxHp*.45 ? 34 : -20;
       if (o.id==='potion') n=low ? 28 : -20;

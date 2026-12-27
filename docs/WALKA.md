@@ -37,6 +37,7 @@ Wszystkie osiem atrybutów działa w walce. Budowa ma 12 punktów, a pięć pozo
 - Arena ma 10 pól. Walka zaczyna się od dystansu 5. Pierwszy rusza zręczniejszy, przy remisie gracz.
 - Zdrowie to 60 + 7 za punkt żywotności. Energia to 50 + 6 za punkt kondycji. Co turę wraca 3 energii i 1 za każde 3 punkty kondycji.
 - Obrażenia to rzut broni + siła + 0,4 zręczności, pomnożone przez rodzaj ciosu. Pancerz przyjmuje 60% obrażeń, aż pęknie i spadnie z postaci. Gracz ma na start 30 pancerza, miecz i tarczę.
+- **Ustalenie:** rywala można zabić samą prowokacją, jak w *Swords and Sandals*.
 - Celność to baza ciosu + 3 za każdy punkt ataku ponad obronę rywala − 1 za punkt jego zręczności. Zawsze mieści się między 10% a 96%.
 - Miecz i topór sięgają na 1 pole, włócznia na 2. Włócznia jest mniej celna w zwarciu. Rozmiar postaci nie zmienia zasięgu.
 
@@ -51,7 +52,7 @@ Wszystkie osiem atrybutów działa w walce. Budowa ma 12 punktów, a pięć pozo
 | Odepchnięcie | 9 | Celność 80, odrzut 1–4 pola zależnie od różnicy siły. Uderzenie o mur to 5 obrażeń |
 | Blok | 3 | Do następnej tury rywal ma −25% celności i zadaje połowę obrażeń. Zatrzymany cios daje kontrę: +15% celności |
 | Odpoczynek | 0 | 24 + 3 za punkt kondycji. Rywal trafia o 15% łatwiej. Dostępny zawsze |
-| Prowokacja | 7 | Szansa zależy od charyzmy obu stron. Rywal traci energię, 15% celności i nie może blokować |
+| Prowokacja | 7 | Szansa zależy od charyzmy obu stron. Zadaje od 2 + 0,6 charyzmy do 4 + 0,9 charyzmy obrażeń, omija pancerz i może zabić. Rywal traci też 5 energii i 15% celności oraz nie może blokować. Szansa to najwyżej 80%, a powtórzona tura po turze spada o 15% |
 | Porwanie tłumu | 6 | Przesuwa poparcie widowni o 16 + 3 za punkt charyzmy |
 | Kula ognia | 18 | Od 2 magii, 2–3 użycia. Zawsze trafia i omija pancerz |
 | Leczenie | 16 | Od 4 magii, 1–2 użycia |
@@ -68,7 +69,7 @@ Poparcie widowni od 30 daje +5% celności i +10% obrażeń, a od 70 dwa razy tyl
 | Kotletus Maximus | Topór | Oszczędzania energii przy długiej walce |
 | Krwawy Marcel | Miecz | Łączenia wszystkich akcji, sam też używa magii |
 
-W symulacji 1000 walk na parę, w których obie strony prowadził komputer, sześć przykładowych budów wygrywało z trzecim rywalem w 51–64% przypadków, a z czwartym w 30–50%. Postać bez rozdanych punktów przegrywała prawie zawsze. To punkt wyjścia do prób z graczami.
+W symulacji 1000 walk na parę, w których obie strony prowadził komputer, sześć przykładowych budów wygrywało z trzecim rywalem w 47–66% przypadków, a z czwartym w 30–50%. Postać bez rozdanych punktów przegrywała prawie zawsze. To punkt wyjścia do prób z graczami.
 
 ## Otwarte
 

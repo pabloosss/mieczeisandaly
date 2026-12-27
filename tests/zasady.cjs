@@ -51,6 +51,16 @@ assert.match(option(start(make([0,0,0],[0,0,0,0,0])),'fire').reason, /magii/);
 s=start(); Walka.act(s,0,'fire');
 assert.equal(s.f[0].uses.fire, 1);
 
+// Prowokacja omija pancerz, rośnie z charyzmą i może zabić. Nieudana nie rani.
+assert.ok(option(start(make([4,4,4],[0,0,10,0,0])),'taunt').damage[0]>option(start(),'taunt').damage[1]);
+s=start(); s.f[1].hp=2;
+assert.equal(Walka.act(s,0,'taunt').at(-1).type, 'end');
+assert.equal(s.winner, 0);
+assert.equal(s.f[1].armor, s.f[1].maxArmor);
+s=start(make(),make(),()=>.999);
+Walka.act(s,0,'taunt');
+assert.equal(s.f[1].hp, s.f[1].maxHp);
+
 // Po nokaucie nie ma dodatkowego ciosu.
 s=start(); s.pos=[4,5]; s.f[1].hp=1; s.f[1].armor=0;
 assert.equal(Walka.act(s,0,'normal').at(-1).type, 'end');

@@ -203,7 +203,13 @@ async function runEvent(e){
   if(e.type==='taunt'){
     speech(who,pick(who?rivals[rivalIndex].lines:heroLines));
     for(const p of ['taunt','taunt2','taunt','taunt2'])await toPose(me,p,190,'inOut');
-    if(e.hit){float(1-who,'−'+e.drain+' energii','#ffb35e');await toPose(foe,{...POSES.cheer,sA:-60,hA:-20,lean:12},200);crowdGoesWild()}
+    if(e.hit){
+      crowdGoesWild();
+      if(e.drain)setTimeout(()=>duel&&float(1-who,'−'+e.drain+' energii','#ffb35e',-34),180*arenaSpeed());
+      await toPose(foe,{...POSES.cheer,sA:-60,hA:-20,lean:12},160);
+      await strike(e,1-who);
+      if(foeState.hp<=0)return settle(who);
+    }
     else float(1-who,'Bez wrażenia','#e6d6b8');
     refreshCards();await wait(560);
     settle(1-who);return settle(who);
@@ -291,7 +297,7 @@ function describe(e){
     case 'attack':return `${me}: ${name}. `+(e.hit?`Trafia za ${e.damage}${e.absorbed?`, pancerz przyjmuje ${e.absorbed}`:''}.${e.broke?' Pancerz pękł!':''}${e.shove?.wall?' Rywal wpada na mur!':''}`:e.blocked?`${foe} blokuje i szykuje kontrę (+15% celności).`:`${foe} unika ciosu.`);
     case 'block':return `${me} podnosi gardę do następnej tury.`;
     case 'rest':return `${me} odpoczywa (+${e.gain} energii) i odsłania się na cios.`;
-    case 'taunt':return e.hit?`${foe} wpada w złość: −${e.drain} energii i −15% celności.`:`Prowokacja nie działa. ${foe} wzrusza ramionami.`;
+    case 'taunt':return e.hit?(duel.state.f[1-e.who].hp<=0?`${foe} pada od samych słów! Prowokacja za ${e.damage}.`:`Słowa bolą: ${foe} traci ${e.damage} zdrowia, ${e.drain} energii i 15% celności.`):`Prowokacja nie działa. ${foe} wzrusza ramionami.`;
     case 'cheer':return `${me} porywa widownię.`;
     case 'fire':return `${me} ciska kulę ognia za ${e.damage}. Pancerz nie pomaga.`;
     case 'heal':return `${me} leczy ${e.gain} zdrowia.`;
@@ -322,12 +328,13 @@ function refreshCards(){
 function hint(o){
   const cost=o.cost?` Koszt: ${o.cost} energii.`:'';
   if(o.reason)return `${o.name}: ${o.reason[0].toLowerCase()+o.reason.slice(1)}.${o.reason==='Za mało energii'?` Potrzeba ${o.cost}, odpocznij.`:''}`;
+  if(o.id==='taunt')return `${o.name}: ${o.chance}% szans, ${o.damage[0]}–${o.damage[1]} obrażeń mimo pancerza. Rywal traci też energię i celność.${cost}`;
   if(o.damage)return `${o.name}: ${o.chance}% szans, ${o.damage[0]}–${o.damage[1]} obrażeń${o.id==='push'?`, odrzut do ${steps(o.fields)}`:''}${o.id==='fire'?', omija pancerz':''}.${cost}`;
   return `${o.name}: `+({
     step:`do ${steps(o.fields||1)} w stronę rywala.`, back:`do ${steps(o.fields||1)} od rywala. Tłum tego nie lubi.`, jump:`do ${steps(o.fields||1)} naraz.`,
     block:'do twojej następnej tury rywal ma −25% celności i zadaje połowę obrażeń. Udany blok daje kontrę.',
     rest:`+${o.gain} energii, ale rywal trafi cię łatwiej (+15%).`,
-    taunt:`${o.chance}% szans, że rywal straci energię i celność.`, cheer:'poparcie tłumu zwiększa celność i obrażenia.',
+    cheer:'poparcie tłumu zwiększa celność i obrażenia.',
     heal:`+${o.gain} zdrowia.`, potion:`+${o.gain} energii.`
   })[o.id]+cost;
 }
@@ -354,7 +361,7 @@ async function perform(who,id){
   $('arena').classList.add('waiting');
   $('leave').disabled=current.state.winner!==null;
   for(const e of events){
-    if(e.type==='attack'||e.type==='fire'){
+    if(['attack','fire','taunt'].includes(e.type)){
       current.stats[who].hits+=e.hit?1:0;current.stats[who].damage+=(e.damage||0)+(e.wallDamage||0);
     }
     // Przy ataku i prowokacji wynik pojawia się dopiero po animacji.
