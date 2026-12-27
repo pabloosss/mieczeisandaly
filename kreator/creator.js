@@ -12,19 +12,25 @@ const hairColors = [
   ['Siwy','#fff0c1','#fffdf3'],['Granat','#233749','#455771'],
   ['Bordo','#98283a','#e15752'],['Zieleń','#346453','#5b9d79']
 ];
+const clothColors = [
+  ['Karmazyn','#b53532','#982429','#62201d'],['Miód','#f2ab36','#be7120','#763b1b'],
+  ['Zieleń','#47884b','#337044','#25472d'],['Turkus','#269c9b','#177579','#104956'],
+  ['Błękit','#3878c5','#274f98','#1c325b'],['Purpura','#85459e','#663481','#46235b'],
+  ['Grafit','#47444d','#322f39','#231f2b'],['Kość słoniowa','#fff0c1','#e6c590','#a07343']
+];
 const choices = {
   style:['Fryzura',['Łysy','Burza loków','Koczek','Kucyk','Zakola','Irokez','Na grzybka']],
   beard:['Zarost',['Brak','Warkocze','Bródka','Wąsy','Kozia bródka','Pełna broda']],
-  mood:['Mina',['Pewna siebie','Zadziorna','Znudzona','Wściekła','Wesoła']],
+  mood:['Mina',['Pewna siebie','Zadziorna','Znudzona','Wściekła','Wesoła','Neutralna']],
   detail:['Dodatek',['Brak','Piegi','Kolczyk','Plaster','Blizna']]
 };
 const attributes=['Siła','Zręczność','Żywotność'];
-const examples=[
-  ['Rudy',0,2,1,0,1,1,2],['Sinobrody',5,5,2,1,2,0,5],
-  ['Elegant',2,0,3,2,0,0,1],['Dziad',2,4,4,3,2,0,4],
-  ['Irokez',3,3,5,4,0,2,0],['Grzybek',6,0,6,0,3,3,3]
-].map(([name,skin,hair,style,beard,mood,detail,figure])=>({name,skin,hair,style,beard,mood,detail,points:figures[figure][1].slice()}));
-const initial=()=>({...examples[0],points:[0,0,0]});
+function initial(){
+  return {
+    name:'', skin:0, style:0, hair:0, beard:0, beardColor:0,
+    mood:5, detail:0, cloth:0, points:[0,0,0]
+  };
+}
 let hero=initial(), playerId=null;
 let noticeTimer;
 function notify(msg) {
@@ -46,36 +52,41 @@ function selector(key) {
 }
 function lookOf(h) {
   const [,skin,shade]=skinColors[h.skin], [,hair,hairLight]=hairColors[h.hair];
-  return {...h,skin,shade,hair,hairLight};
+  const [,beardColor,beardLight]=hairColors[h.beardColor];
+  const [,fabric,fold,beltColor]=clothColors[h.cloth];
+  return {...h,skin,shade,hair,hairLight,beardColor,beardLight,fabric,fold,beltColor};
 }
 function bust(h) {
   return `<svg viewBox="-61 -63 122 122" aria-hidden="true"><path d="M-56 68Q-55 44 -18 36V17H18V36Q55 44 56 68" fill="${skinColors[h.skin][1]}" stroke="#1e1110" stroke-width="4"/>${drawFace(lookOf(h))}</svg>`;
 }
 function makeControls() {
-  $('options').innerHTML=palette('skin','Kolor skóry',skinColors)+selector('style')+palette('hair','Włosy i zarost',hairColors)+selector('beard')+selector('mood')+selector('detail');
-  $('portraits').innerHTML=examples.map((h,i)=>{
-    const label='Wybierz wzór '+h.name+' • '+proportions(h.points).label;
-    return `<button class="portrait" data-preset="${i}" title="${label}" aria-label="${label}">${bust(h)}</button>`;
-  }).join('');
+  $('options').innerHTML=[
+    palette('skin','Kolor skóry',skinColors),
+    selector('style'),palette('hair','Kolor włosów',hairColors),
+    selector('beard'),palette('beardColor','Kolor zarostu',hairColors),
+    selector('mood'),selector('detail'),palette('cloth','Kolor przepaski',clothColors)
+  ].join('');
   $('stats').innerHTML=attributes.map((attr,i)=>{
     const btn=d=>`<button class="round" data-attr="${i}" data-step="${d}" aria-label="${attr} ${d<0?'minus':'plus'}">${d<0?'−':'+'}</button>`;
     return `<div class="stat"><svg aria-hidden="true"><use href="#${['sword','wing','heart'][i]}"/></svg><strong>${attr}</strong>
       ${btn(-1)}<output id="points${i}">0</output>${btn(1)}
       <div class="bar" id="bar${i}" style="--color:${['#c86b20','#3291ab','#bf3e29'][i]}">${'<i></i>'.repeat(BUDGET)}</div></div>`;
   }).join('');
-  $('hex').innerHTML=`<svg viewBox="-52 -52 104 104" aria-hidden="true">
-   <path d="M0 -43L37 -21.5V21.5L0 43L-37 21.5V-21.5Z" fill="#edb866" stroke="#75421c" stroke-width="2.7"/>
-   <path d="M0 -43V43M-37 -21.5L37 21.5M-37 21.5L37 -21.5" stroke="#a96228" stroke-width="1.7"/>
-   <circle id="position" r="6.8" fill="#fffadc" stroke="#4a190e" stroke-width="3"/></svg>`+
-   figures.slice(0,7).map(([name,values],i)=>{
-    const [x,y]=hexPoint(i);
-    const label=name+' · '+values.map((p,j)=>attributes[j]+' '+p).join(', ');
-    return `<button data-kind="${i}" title="${label}" aria-label="${label}" style="left:${50+x/1.04}%;top:${50+y/1.04}%;--dot:${['#e78a21','#b96548','#3baccd','#9677c2','#db3824','#a83617','#ffe379'][i]}"></button>`;
-   }).join('');
+  // Sześciokąt pokazuje proporcje. Punkty przyznaje wyłącznie gracz.
+  const markers=['#e78a21','#b96548','#3baccd','#9677c2','#db3824','#a83617'];
+  $('hex').innerHTML=`<svg viewBox="-52 -52 104 104">
+    <path d="M0 -43L37 -21.5V21.5L0 43L-37 21.5V-21.5Z" fill="#edb866" stroke="#75421c" stroke-width="2.7"/>
+    <path d="M0 -43V43M-37 -21.5L37 21.5M-37 21.5L37 -21.5" stroke="#a96228" stroke-width="1.7"/>
+    ${markers.map((c,i)=>{
+      const [x,y]=hexPoint(i);
+      return `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#56270e" stroke-width="1.8"/>`;
+    }).join('')}
+    <circle id="position" r="7" fill="#fffadc" stroke="#4a190e" stroke-width="3"/>
+  </svg>`;
 }
 function hexPoint(n){return n>5?[0,0]:[43*Math.sin(Math.PI*n/3),-43*Math.cos(Math.PI*n/3)]}
 function paint(){
-  const {dims,weights,left,preset,label}=proportions(hero.points);
+  const {dims,weights,left,label}=proportions(hero.points);
   $('figure').innerHTML=drawBody(lookOf(hero),dims);
   $('figure').setAttribute('aria-label','Sylwetka gladiatora — '+label.toLowerCase());
   for(const key of Object.keys(choices))$(key).textContent=choices[key][1][hero[key]];
@@ -88,17 +99,11 @@ function paint(){
   });
   $('reset').disabled=left===BUDGET;
   $('kind').textContent=label;
-  for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',preset===+b.dataset.kind);
   for (const [j,key] of ['cx','cy'].entries()){
     const n=weights.reduce((sum,w,i)=>sum+w*hexPoint(i)[j],0)/BUDGET;
     $('position').setAttribute(key,n);
   }
-  $('position').style.visibility=preset<0?'visible':'hidden';
-  for(const b of document.querySelectorAll('[data-preset]')){
-    const ex=examples[b.dataset.preset];
-    const same=['skin','hair',...Object.keys(choices)].every(k=>ex[k]===hero[k]);
-    b.setAttribute('aria-pressed',same);
-  }
+  $('position').style.visibility=left===BUDGET?'hidden':'visible';
 }
 function resizeName(){
   $('name').style.fontSize=hero.name.length>15?'17rem':hero.name.length>11?'21rem':'';
@@ -116,16 +121,11 @@ $('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('app').addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b||b.disabled)return;
-  const {tone,index,feature,step,preset,attr,kind,page}=b.dataset;
+  const {tone,index,feature,step,attr,page}=b.dataset;
   if(page) {
     $('app').classList.toggle('stats-page',page==='stats');
     document.querySelectorAll('[data-page]').forEach(t=>t.setAttribute('aria-pressed',b===t));
     return;
-  }
-  if(preset!==undefined){
-    const sample=examples[preset];
-    const name=hero.name.trim()&&!examples.some(e=>e.name===hero.name)?hero.name:sample.name;
-    return setHero({...sample,name},null);
   }
   if(tone)hero[tone]=+index;
   else if(feature) {
@@ -133,14 +133,7 @@ $('app').addEventListener('click',event=>{
     hero[feature]=(hero[feature]+n+Number(step))%n;
   }
   else if(attr!==undefined)hero.points[attr]+=Number(step);
-  else if(kind!==undefined)hero.points=figures[kind][1].slice();
   else if(b.id==='reset')hero.points=[0,0,0];
-  else if(b.id==='random'){
-    const pick=list=>Math.floor(Math.random()*list.length);
-    hero.skin=pick(skinColors);
-    hero.hair=pick(hairColors);
-    for(const [key,[,list]] of Object.entries(choices))hero[key]=pick(list);
-  }
   else if(b.id==='save')return saveHero();
   else if(b.id==='list')return showSaves();
   else return;
@@ -153,6 +146,7 @@ function valid(h) {
   const validIndex=(v,list)=>Number.isInteger(v)&&v>=0&&v<list.length;
   return h && typeof h.name==='string' && h.name.length<=20 && h.name.trim().length>0 &&
    validIndex(h.skin,skinColors)&&validIndex(h.hair,hairColors)&&
+   validIndex(h.beardColor,hairColors)&&validIndex(h.cloth,clothColors)&&
    Object.keys(choices).every(key=>validIndex(h[key],choices[key][1]))&&
    Array.isArray(h.points)&&h.points.length===3&&h.points.every(p=>Number.isInteger(p)&&p>=0)&&
    h.points.reduce((a,b)=>a+b,0)<=BUDGET;
@@ -160,7 +154,15 @@ function valid(h) {
 function readSaves(){
   try{
     const list=JSON.parse(localStorage.getItem(storageKey)??'[]');
-    if(Array.isArray(list)&&list.every(row=>row&&typeof row.id==='string'&&valid(row.data)))return list;
+    if(!Array.isArray(list))return null;
+    // W pierwszej wersji zarost miał zawsze kolor włosów, a przepaska była czerwona.
+    for(const row of list){
+      if(!row || typeof row.id!=='string' || !row.data)return null;
+      row.data.beardColor ??= row.data.hair;
+      row.data.cloth ??= 0;
+      if(!valid(row.data))return null;
+    }
+    return list;
   }catch{}
   return null;
 }

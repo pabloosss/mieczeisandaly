@@ -2,32 +2,31 @@
    Kolejność na sześciokącie od góry, zgodnie z ruchem wskazówek zegara. */
 const BUDGET = 12;
 const figures = [
-  // nazwa, punkty, wzrost, noga, pół klatki, pół pasa, brzuch, ramię, noga (grubość), szyja
-  ['Kulturysta',    [12,0,0], [437,209,63,32, 1,21,24,22]],
-  ['Atleta',        [6,6,0],  [424,214,55,26, 0,17,22,17]],
-  ['Akrobata',      [0,12,0], [408,222,42,23, 0,12,17,14]],
-  ['Zapaśnik',      [0,6,6],  [397,193,51,43,12,16,24,18]],
-  ['Osiłek',        [0,0,12], [385,162,63,63,23,19,25,22]],
-  ['Siłacz',        [6,0,6],  [428,191,74,56, 9,24,28,25]],
-  ['Wszechstronny', [4,4,4],  [407,198,51,32, 3,16,21,17]],
-  ['Nowicjusz',     [0,0,0],  [370,185,42,26, 0,12,17,14]]
+  // nazwa, wzrost, noga, pół klatki, pół pasa, brzuch, ramię, noga (grubość), szyja
+  ['Kulturysta',    [437,209,63,32, 1,21,24,22]],
+  ['Atleta',        [424,214,55,26, 0,17,22,17]],
+  ['Akrobata',      [408,222,42,23, 0,12,17,14]],
+  ['Zapaśnik',      [397,193,51,43,12,16,24,18]],
+  ['Osiłek',        [385,162,63,63,23,19,25,22]],
+  ['Siłacz',        [428,191,74,56, 9,24,28,25]],
+  ['Wszechstronny', [407,198,51,32, 3,16,21,17]],
+  ['Nowicjusz',     [370,185,42,26, 0,12,17,14]]
 ];
 function proportions(points) {
   // Grupujemy wspólne punkty trzech cech, potem dwóch, na końcu pojedynczej.
   const [s,a,v] = points, m = Math.min(s,a,v), left = BUDGET-s-a-v;
   const sa = Math.min(s,a)-m, av = Math.min(a,v)-m, vs = Math.min(v,s)-m;
   const weights = [s-m-sa-vs, sa*2, a-m-sa-av, av*2, v-m-vs-av, vs*2, 3*m, left];
-  const dims = figures[0][2].map((_,j)=> weights.reduce((sum,w,i)=>sum+w*figures[i][2][j],0)/BUDGET);
-  const preset = weights.indexOf(BUDGET);
+  const dims = figures[0][1].map((_,j)=> weights.reduce((sum,w,i)=>sum+w*figures[i][1][j],0)/BUDGET);
   const arch = weights.slice(0,7);
   const max = Math.max(...arch);
   const label = max === 0 ? figures[7][0] : arch.filter(w=>w===max).length>1 ? 'Mieszana' : figures[arch.indexOf(max)][0];
-  return {dims, weights, left, preset, label};
+  return {dims, weights, left, label};
 }
 
 function drawBody(look, dims) {
   const [height,leg,chest,waist,belly,arm,thigh,neck]=dims;
-  const {skin,shade}=look;
+  const {skin,shade,fabric,fold,beltColor}=look;
   const foot=490, head=foot-height+40, belt=foot-leg, chin=head+38;
   const t=belt-chin, h=thigh, elbow=chest+1.62*arm+3+belly*.48, fist=elbow+8;
   const knuckles=t+38, mid=t*.64, pit=t*.43;
@@ -76,9 +75,9 @@ function drawBody(look, dims) {
     <g opacity="${1-abOpacity}"><circle cx="0" cy="${t*.84}" r="2.8" fill="${shade}" stroke="#1e1110" stroke-width="2.4"/></g>
     <g opacity="${Math.min(1,Math.max(0,(belly-9)/12))}">${line(`M-27 ${t*.73} Q0 ${t*.68} 27 ${t*.73}`,3.4)}</g>`;
   const base=waist+17,panel=waist*.51;
-  const cloth=path(`M-${waist} 0H${waist} L${base} 38 Q0 54 -${base} 38Z`,'#982429')
-    +path(`M-${panel*.84} 4 H${panel*.84} L${panel+6} 48L1 55L-${panel+6} 48Z`,'#b53532')
-    +path(`M-${waist+2} -4Q0 1 ${waist+2} -4L${waist+3} 6 Q0 13 -${waist+3} 6Z`,'#62201d');
+  const cloth=path(`M-${waist} 0H${waist} L${base} 38 Q0 54 -${base} 38Z`,fold)
+    +path(`M-${panel*.84} 4 H${panel*.84} L${panel+6} 48L1 55L-${panel+6} 48Z`,fabric)
+    +path(`M-${waist+2} -4Q0 1 ${waist+2} -4L${waist+3} 6 Q0 13 -${waist+3} 6Z`,beltColor);
   return `<g stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="0" cy="${foot+2}" rx="${spread+51}" ry="9" fill="#6a3017" opacity=".34"/>
     <g transform="translate(0 ${belt})">${twin(legShape)}</g>

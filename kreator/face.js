@@ -1,5 +1,5 @@
 // Jednostki lokalne głowy. Czubek czaszki jest na y = -40, broda na y = 40.
-function drawFace({skin, shade, hair, hairLight, style=0, beard=0, mood=0, detail=0}) {
+function drawFace({skin, shade, hair, hairLight, beardColor=hair, beardLight=hairLight, style=0, beard=0, mood=0, detail=0}) {
   const ink='#1e1110', gold='#ffbe39', ivory='#fffaf1';
   const p=(d,c=ink,w=0)=>`<path d="${d}" fill="${c}" stroke="${w?ink:'none'}" stroke-width="${w}"/>`;
   const dot=(x,y,r,c=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`;
@@ -51,12 +51,15 @@ function drawFace({skin, shade, hair, hairLight, style=0, beard=0, mood=0, detai
     }
   }
 
+  // Te same kształty zarostu mają niezależną paletę.
+  const strand=(d,w=3.6)=>p(d,beardColor,w);
+  const gleam=d=>p(d,beardLight);
   function braids(){
-    const left=lock('M-24 47C-37 47 -36 57 -30 64Q-38 74 -29 83L-17 84Q-8 74 -15 66Q-5 57 -14 48Z',3.1)
-      +glint('M-31 54L-20 62Q-28 63 -31 54M-31 70L-19 79Q-28 80 -31 70')
+    const left=strand('M-24 47C-37 47 -36 57 -30 64Q-38 74 -29 83L-17 84Q-8 74 -15 66Q-5 57 -14 48Z',3.1)
+      +gleam('M-31 54L-20 62Q-28 63 -31 54M-31 70L-19 79Q-28 80 -31 70')
       +line('M-31 63L-22 69L-15 65',2.5)
-      +lock('M-27 90Q-38 96 -29 111Q-10 106 -19 90Z',3.1)
-      +glint('M-27 94Q-32 99 -29 106L-24 96Z')
+      +strand('M-27 90Q-38 96 -29 111Q-10 106 -19 90Z',3.1)
+      +gleam('M-27 94Q-32 99 -29 106L-24 96Z')
       +tie('M-30 81Q-26 79 -16 81Q-12 85 -16 92L-31 91Q-35 86 -30 81Z')
       +dot(-27,85,2,ivory);
     return `<g transform="translate(5 0)">${repeat(left)}</g>`;
@@ -64,17 +67,17 @@ function drawFace({skin, shade, hair, hairLight, style=0, beard=0, mood=0, detai
 
   function facialHair(){
     switch(+beard){
-      case 1: return braids()+lock('M-32 7Q-29 17 -16 19Q6 10 25 17Q30 17 32 9C33 26 54 32 41 49L37 43Q36 54 28 56L21 48Q9 58 -3 50L-12 48Q-16 54 -21 54L-24 47Q-33 50 -41 39L-37 39Q-42 26 -32 7Z')
-        +glint('M-34 25Q-30 23 -24 25L-33 36ZM-19 33Q-5 11 22 21Q-1 18 -19 33M30 22L39 35Q31 32 30 22')
+      case 1: return braids()+strand('M-32 7Q-29 17 -16 19Q6 10 25 17Q30 17 32 9C33 26 54 32 41 49L37 43Q36 54 28 56L21 48Q9 58 -3 50L-12 48Q-16 54 -21 54L-24 47Q-33 50 -41 39L-37 39Q-42 26 -32 7Z')
+        +gleam('M-34 25Q-30 23 -24 25L-33 36ZM-19 33Q-5 11 22 21Q-1 18 -19 33M30 22L39 35Q31 32 30 22')
         +shadeHair('M-30 37Q-14 51 -7 40Q7 51 24 41L32 52L24 49L18 48L1 51L-10 47L-19 51Z')
         +line('M-16 19Q-20 22 -21 30M25 17Q30 19 31 26',2.2);
-      case 2: return lock('M8 39L13 30Q22 32 21 41L14 56Z',3.1)+glint('M15 34L14 41L17 39Z');
-      case 3: return lock('M9 18C-3 14 -22 18 -24 39Q-24 49 -31 49Q-16 56 -10 41L-10 46Q4 40 10 32C20 42 23 43 26 43L25 39Q31 56 46 50Q39 48 39 40Q36 14 9 18Z',3)
-        +glint('M-21 38Q-10 24 7 21Q-13 18 -21 38M17 21Q28 25 34 39Q34 25 17 21');
-      case 4: return lock('M-5 34Q8 31 21 34Q27 41 18 49L16 43L11 51L7 44L4 51L-2 44L-4 49Q-11 45 -5 34Z',2.6)
-        +glint('M-3 36L12 35L1 39L-3 43Z');
-      case 5: return lock('M-32 5L-24 6Q-21 26 -11 24Q-2 16 11 18Q25 16 29 23L32 8L34 27L30 40L23 43L22 48L13 47L5 51L1 47L-13 47L-20 40L-25 40L-33 23Z',3)
-        +glint('M-24 24L-13 30L-18 35ZM-10 37L7 45L-7 43Z');
+      case 2: return strand('M8 39L13 30Q22 32 21 41L14 56Z',3.1)+gleam('M15 34L14 41L17 39Z');
+      case 3: return strand('M9 18C-3 14 -22 18 -24 39Q-24 49 -31 49Q-16 56 -10 41L-10 46Q4 40 10 32C20 42 23 43 26 43L25 39Q31 56 46 50Q39 48 39 40Q36 14 9 18Z',3)
+        +gleam('M-21 38Q-10 24 7 21Q-13 18 -21 38M17 21Q28 25 34 39Q34 25 17 21');
+      case 4: return strand('M-5 34Q8 31 21 34Q27 41 18 49L16 43L11 51L7 44L4 51L-2 44L-4 49Q-11 45 -5 34Z',2.6)
+        +gleam('M-3 36L12 35L1 39L-3 43Z');
+      case 5: return strand('M-32 5L-24 6Q-21 26 -11 24Q-2 16 11 18Q25 16 29 23L32 8L34 27L30 40L23 43L22 48L13 47L5 51L1 47L-13 47L-20 40L-25 40L-33 23Z',3)
+        +gleam('M-24 24L-13 30L-18 35ZM-10 37L7 45L-7 43Z');
       default: return '';
     }
   }
@@ -85,14 +88,16 @@ function drawFace({skin, shade, hair, hairLight, style=0, beard=0, mood=0, detai
       'M-12 1Q-5 -2 9 5C11 18 -14 17 -12 1ZM12 5C17 -5 30 -4 30 5C29 18 11 17 12 5Z',
       'M-13 4H9C9 20 -13 18 -13 4ZM12 4H30C31 18 13 19 12 4Z',
       'M-13 0L9 6C7 20 -12 15 -13 0ZM13 7L30 0Q30 20 13 7Z',
-      'M-13 5C-10 -5 9 -5 10 6C9 19 -14 19 -13 5ZM12 5C12 -5 29 -5 30 5C31 18 13 19 12 5Z'
+      'M-13 5C-10 -5 9 -5 10 6C9 19 -14 19 -13 5ZM12 5C12 -5 29 -5 30 5C31 18 13 19 12 5Z',
+      'M-12 3Q-2 0 9 3C10 17 -13 18 -12 3ZM13 3Q21 0 30 3C31 17 12 17 13 3Z'
     ];
     const brows=[
       'M-12 -9L9 -4L8 0L-13 -7ZM12 -5L23 -15L26 -12L15 -2Z',
       'M-12 -6Q-5 -9 7 -4L7 -2L-10 -3ZM11 -9L14 -8L24 -16L27 -13Q12 2 11 -9Z',
       'M-15 -6Q-5 -5 9 -6L8 -3Q-7 -2 -15 -6ZM12 -5Q24 -10 30 -6L30 -4L12 -3Z',
       'M-15 -7L9 0V4L-15 -3ZM12 1L29 -9L31 -5L13 5Z',
-      'M-14 -6Q-10 -14 5 -7Q-6 -9 -12 -4ZM14 -8Q20 -15 29 -9L29 -7Q21 -10 14 -6Z'
+      'M-14 -6Q-10 -14 5 -7Q-6 -9 -12 -4ZM14 -8Q20 -15 29 -9L29 -7Q21 -10 14 -6Z',
+      'M-12 -6Q-2 -9 8 -6L8 -4Q-2 -6 -12 -4ZM14 -6Q22 -9 29 -6L29 -4Q22 -6 14 -4Z'
     ];
     const squint=+mood===2;
     const eyes=p(lids[mood],ivory)
@@ -110,7 +115,8 @@ function drawFace({skin, shade, hair, hairLight, style=0, beard=0, mood=0, detai
         +p('M-2 24L4 25L4 28L7 28L7 25L17 24L16 28L0 27Z',ivory),
       p('M-3 29Q4 21 20 27Q9 24 -3 29Z',mouthInk,1.3),
       p('M-2 29Q6 23 21 27Q9 26 -2 29Z',mouthInk,1.8),
-      p('M-5 22Q10 26 24 21Q14 36 -5 22Z',ivory,2.1)
+      p('M-5 22Q10 26 24 21Q14 36 -5 22Z',ivory,2.1),
+      p('M2 25Q10 26 19 25Q10 27 2 25Z',mouthInk,1.8)
     ][mood];
   }
 

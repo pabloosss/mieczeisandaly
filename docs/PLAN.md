@@ -4,7 +4,7 @@
 
 **Stan początkowy, 27 grudnia 2026 r.** Wybraliśmy wstępny kierunek wyglądu postaci. W repozytorium przed dodaniem dokumentacji znajdowały się wyłącznie materiały referencyjne. Poniżej jest proponowana kolejność prac. Puste pola oznaczają rzeczy do wykonania lub rozstrzygnięcia.
 
-**Kreator v1** działa jako osobny podgląd w przeglądarce. Nie wybraliśmy jeszcze docelowego silnika gry. [Uruchomienie i sterowanie](../README.md).
+**Kreator** działa jako osobny podgląd w przeglądarce. Nie wybraliśmy jeszcze docelowego silnika gry. [Uruchomienie i sterowanie](../README.md).
 
 ## 1. Jedna postać, różne sylwetki
 
@@ -13,12 +13,16 @@
 - [ ] Wybrać platformę docelową i silnik. Dodać minimalny uruchamialny projekt oraz instrukcję startu.
 - [ ] Przygotować własną postać 2D z oddzielną głową, tułowiem, miednicą, dłońmi, stopami i zginanymi kończynami.
 - [x] Dodać podgląd rozdzielania i cofania punktów siły, zręczności i żywotności. Zapewnić możliwość powrotu do wyglądu początkowego.
+- [x] Umożliwić tworzenie gladiatora od zera bez gotowych postaci, losowania wyglądu i automatycznego podziału punktów.
 - [ ] Dodać przełączany zestaw wyposażenia z napierśnikiem, naramiennikiem, nagolennikami, mieczem i tarczą.
 - [ ] Przygotować stanie w gotowości, zamach, wykrok, trafienie, powrót do gardy i blok. Obejrzeć ruch w obie strony.
 
 ### Co można już sprawdzić
 
-W kreatorze wybierz portret, cofnij punkty i wybierz kolejno rogi sześciokąta oraz jego środek. Ta sama głowa powinna pasować do siedmiu różnych sylwetek. Zmień rozkład ręcznie i zapisz postać. Zamknij plik, otwórz go ponownie i sprawdź imię, wygląd i punkty w zapisanej postaci.
+1. Otwórz kreator i sprawdź puste imię, neutralną minę, brak włosów, zarostu i dodatków oraz podział 0/0/0 z 12 wolnymi punktami. Wybór **Nowa postać** powinien przywrócić ten sam stan.
+2. Wpisz imię. Wybierz różne kolory włosów i zarostu oraz zmień kolor przepaski. Sprawdź, czy każda opcja zmienia tylko wybrany element.
+3. Przyciskami **+** i **−** odtwórz [rozkłady punktów](GLADIATOR.md#sześciokąt-sylwetek). Sprawdź, czy postać zachowuje rysy twarzy, kliknięcie wykresu nie zmienia punktów, a cofnięcie całego podziału zachowuje imię i wygląd.
+4. Zapisz postać, otwórz ponownie ten sam plik i wczytaj zapis. Porównaj imię, wygląd i punkty. Jeśli masz zapis z poprzedniej wersji, sprawdź też jego odczyt.
 
 ### Pełna próba po dodaniu wyposażenia
 

@@ -2,13 +2,15 @@
 
 [Start](../README.md) · [Plan prac](PLAN.md)
 
-## Kreator v1
+## Ręczne tworzenie gladiatora
 
-W [podglądzie](../kreator/index.html) sylwetka zmienia się z każdym punktem. Wygląd głowy, zarost, mimika, dodatki i kolory są niezależne od rozwoju. Sześć portretów to gotowe zestawy do edycji. Zmiany cech i przycisk losowania wyglądu działają niezależnie. Ruch w podglądzie obejmuje oddychanie i mruganie. Szkielet do walki i mocowania zbroi są jeszcze do wykonania.
+Po otwarciu [kreatora](../kreator/index.html) i po wybraniu **Nowa postać** pole imienia jest puste. Gladiator ma łysą głowę i neutralną minę. Zaczyna bez zarostu i dodatków, z zerowymi atrybutami oraz 12 wolnymi punktami.
+
+Gracz sam wybiera kolor skóry, fryzurę, kolor włosów, zarost, kolor zarostu, minę, dodatek i kolor przepaski. Usunięto gotowe postacie i losowanie wyglądu. Sylwetka zmienia się z każdym przydzielonym punktem, a wybrane szczegóły wyglądu pozostają bez zmian. Ruch w podglądzie obejmuje oddychanie i mruganie. Szkielet do walki i mocowania zbroi są jeszcze do wykonania.
 
 - [body.js](../kreator/body.js) wyznacza proporcje i rysuje tułów oraz kończyny w SVG.
 - [face.js](../kreator/face.js) rysuje głowę i jej elementy.
-- [creator.js](../kreator/creator.js) obsługuje wygląd, punkty, szablony i zapisy w `localStorage` pod kluczem `gladiatorzy.creator.v1`.
+- [creator.js](../kreator/creator.js) obsługuje wygląd, punkty i zapisy w `localStorage` pod kluczem `gladiatorzy.creator.v1`. Odczytuje także postacie zapisane w poprzedniej wersji.
 
 ## Kierunek wybrany do dalszych prób
 
@@ -28,7 +30,7 @@ Na szkicu wojownik stoi przodem z lekko rozstawionymi nogami. Ma prosty czarny k
 
 ### Sześciokąt sylwetek
 
-Rozkład referencyjny w podglądzie obejmuje 12 punktów. To wartość robocza do oceny wyglądu. Można zostawić wolne punkty i zapisać postać w trakcie edycji.
+Sześciokąt pokazuje wynik ręcznego podziału punktów. Kliknięcie wykresu nie zmienia atrybutów. Gracz używa **+** i **−** przy cechach, a strzałką przy liczniku cofa wszystkie punkty. Pula 12 punktów jest robocza. Można zostawić wolne punkty i zapisać postać w trakcie edycji.
 
 | Pozycja | Sylwetka | Siła | Zręczność | Żywotność |
 | --- | --- | ---: | ---: | ---: |

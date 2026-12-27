@@ -12,10 +12,12 @@ Otwórz lokalnie `kreator/index.html` w aktualnej przeglądarce z włączonym Ja
 
 ## Sterowanie
 
-1. Kliknij imię pod postacią, żeby je zmienić. Portrety pod imieniem wczytują sześć wzorów wyglądu i podziału punktów.
-2. Strzałkami i próbkami kolorów zmieniasz wygląd. Przycisk **Losuj wygląd** zachowuje imię i punkty.
-3. Klikaj **+** lub **−** przy cechach. Możesz także kliknąć punkt sześciokąta, aby ustawić całą sylwetkę. Strzałka przy liczniku cofa wszystkie punkty. Na telefonie edytujesz postać na zakładkach **Wygląd** i **Atrybuty**.
+1. Wpisz imię w pustym polu pod gladiatorem. Przy starcie i po wybraniu **Nowa postać** widzisz łysego gladiatora z neutralną miną, bez zarostu i dodatków.
+2. Wybierz kolor skóry, fryzurę, zarost, minę, dodatek i kolor przepaski. Kolor włosów i kolor zarostu ustawiasz osobno.
+3. Rozdaj 12 wolnych punktów między siłę, zręczność i żywotność. Każda cecha zaczyna od zera. Przyciski **+** i **−** zmieniają ją o jeden punkt. Strzałka przy liczniku cofa cały podział. Sześciokąt pokazuje wynik na bieżąco.
 4. Kliknij **Zapisz postać**. W **Moich postaciach** możesz wczytać lub usunąć zapis i zacząć nową postać. Po wczytaniu możesz zaktualizować zapis albo zachować kopię.
+
+Na telefonie przełączaj się między zakładkami **Wygląd** i **Atrybuty**. Zapisy z poprzedniej wersji kreatora pozostają dostępne.
 
 Zapisy są lokalne. Wracaj do tego samego pliku w tej samej przeglądarce i profilu. Przeniesienie pliku, wyczyszczenie danych przeglądarki lub tryb prywatny mogą spowodować utratę dostępu do zapisów.
 
