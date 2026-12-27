@@ -36,17 +36,20 @@
 
 ## 2. Pierwszy pojedynek
 
-**Cel** — rozegrać od początku do końca starcie z jednym przeciwnikiem na jednej arenie. Roboczo zakładamy walkę turową. Przed kodowaniem trzeba ustalić poniższe reguły.
+**Cel** — rozegrać od początku do końca starcie z jednym przeciwnikiem na jednej arenie. Ustaliliśmy walkę turową, osiem atrybutów i rozwój bez drzewka talentów. [Zasady walki i lista akcji](WALKA.md) opisują docelowy zakres. Poniżej są propozycje do pierwszej próby. Implementacja jest przed nami.
 
 | Decyzja | Wariant na początek | Co sprawdzić |
 | --- | --- | --- |
-| Kolejność i dystans | Naprzemienne tury, jedna akcja na turę. Dystans bliski lub daleki. | Czy gracz rozumie, kiedy może trafić i po co robić krok? |
-| Akcje i energia | Krok, szybki cios, mocny cios, blok i odpoczynek. Odpoczynek dostępny także przy zerowej energii. | Czy mocny cios ma koszt, który czasem uzasadnia wybór szybkiego? |
-| Trafienie i obrona | W zasięgu cios trafia. Blok zmniejsza obrażenia następnego ataku do początku własnej tury. | Czy wynik jest zrozumiały bez tabel i czy można przełamać obronę? |
+| Kolejność i dystans | Naprzemienne tury, jedna akcja na turę. Porównujemy odległość z zasięgiem broni. | Czy gracz rozumie, kiedy może trafić i po co robić krok? |
+| Akcje i energia | Krok, cios szybki, zwykły albo mocny, blok i odpoczynek. Odpoczynek dostępny także przy zerowej energii. | Czy mocny cios ma koszt, który czasem uzasadnia wybór szybkiego? |
+| Trafienie i obrona | Zasięg pozwala wykonać atak. Przy rozliczaniu ciosu uwzględniamy celność atakującego i obronę rywala. | Czy wynik jest zrozumiały bez tabel i czy można przełamać obronę? |
 | Zasięg i pancerz | Broń określa zasięg, pancerz redukuje obrażenia. Model postaci nie zmienia samoczynnie tych wartości. | Czy ciężki pancerz nie uniemożliwia zakończenia walki? |
 | Zachowanie rywala | Podejdź, jeśli jesteś za daleko. Przy braku energii odpocznij. W zwarciu reaguj na stan walki. | Czy rywal potrafi wygrać i czy nie powtarza bez końca bloku lub odpoczynku? |
 | Koniec starcia | Przy zerowym zdrowiu przerwać turę i pokazać wynik oraz rewanż. | Czy po rozstrzygnięciu nie dochodzi do dodatkowego ciosu? |
 
+- [ ] Ustalić pulę punktów dla ośmiu atrybutów i sposób wczytywania starszych postaci z trzema cechami.
+- [ ] Sprawdzić skok, szarżę oraz odepchnięcie przy różnych odległościach.
+- [ ] Dodać prowokację, reakcje widowni, zaklęcia i mikstury.
 - [ ] Ustalić liczby próbne dla zdrowia, energii, kosztów akcji, obrażeń i redukcji. Zapisać je w jednym miejscu.
 - [ ] Zbudować reguły walki i przeciwnika. Rozliczać jedną akcję dokładnie raz, niezależnie od tempa animacji.
 - [ ] Pokazać zdrowie i energię obu stron, aktywną turę, dystans, koszt i przewidywany skutek akcji. Wyjaśnić niedostępną akcję.
@@ -66,6 +69,6 @@
 
 ## 4. Dalsze decyzje
 
-Po pierwszej serii walk ocenić dodatkowe statystyki, prowokacje, magię, trwałe ślady pojedynków i zużycie sprzętu. Osobno zaplanować własną nazwę gry, oprawę aren, dźwięki, muzykę, rozkład trudności i zakres kampanii.
+Po pierwszej serii walk ocenić balans ośmiu atrybutów, prowokacji i magii. Rozważyć trwałe ślady pojedynków i zużycie sprzętu. Osobno zaplanować własną nazwę gry, oprawę aren, dźwięki, muzykę, rozkład trudności i zakres kampanii.
 
 Przed udostępnieniem gry sprawdzić pochodzenie zasobów i zawartość paczki. Materiały referencyjne trzymać poza wydaniem.

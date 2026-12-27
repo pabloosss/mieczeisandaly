@@ -1,6 +1,6 @@
 # Instrukcje do pracy nad grą
 
-Zacznij od [modelu gladiatora](docs/GLADIATOR.md) i [planu prac](docs/PLAN.md). Przed zmianą sprawdź stan bieżącej gałęzi. Jeśli między dokumentacją a kodem jest rozbieżność, opisz ją przy aktualizacji.
+Zacznij od [modelu gladiatora](docs/GLADIATOR.md), [ustaleń o walce](docs/WALKA.md) i [planu prac](docs/PLAN.md). Przed zmianą sprawdź stan bieżącej gałęzi. Jeśli między dokumentacją a kodem jest rozbieżność, opisz ją przy aktualizacji.
 
 ## Kierunek
 
@@ -9,6 +9,13 @@ Zacznij od [modelu gladiatora](docs/GLADIATOR.md) i [planu prac](docs/PLAN.md). 
 - Zachowaj tożsamość postaci przy zmianie statystyk. Siłę, zręczność i żywotność powinno być widać na tym samym wojowniku. Uwzględnij także mieszane rozkłady punktów.
 - Projektuj sylwetkę razem z punktami mocowania zbroi i broni. Jeśli zmiana dotyczy proporcji, obejrzyj ją w ruchu z założonym wyposażeniem.
 - Traktuj wcześniejsze szkice i próby animacji jako materiał projektowy. Odrzuconego filmu z manekinem i stylistyki antycznej wazy nie używaj jako wzorca.
+
+## Kreator i pierwszy pojedynek
+
+- Zachowaj tworzenie postaci od zera. Gracz sam wybiera wygląd i rozdziela punkty. Galeria pokazuje warianty jednej cechy, a sześciokąt tylko obrazuje wynik. Zachowaj odczyt wcześniejszych zapisów.
+- Pliki źródłowe są w `kreator/`. Po ich zmianie odtwórz `Kreator_gladiatora.html` poleceniem `python3 kreator/pakuj.py` z katalogu głównego. Zapisuj źródła i zgodną z nimi wersję do pobrania razem. [Instrukcja testu](README.md#sprawdzenie-po-zmianach).
+- Pierwszy pojedynek ma być turowy. Uwzględnij dystans, energię, różne rodzaje ciosów, prowokacje, magię i widownię. Rozwój opiera się na ośmiu atrybutach bez drzewka talentów. Szczegóły i nierozstrzygnięte kwestie są w [zasadach walki](docs/WALKA.md).
+- W kreatorze działają trzy cechy sylwetki i próbna pula 12 punktów. Nie przenoś automatycznie tej puli na osiem atrybutów. Docelowy podział i koszty akcji wymagają ustalenia przy pracach nad walką.
 
 ## Jak zapisywać ustalenia
 

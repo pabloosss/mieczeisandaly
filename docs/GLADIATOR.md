@@ -24,7 +24,9 @@ Na szkicu wojownik stoi przodem z lekko rozstawionymi nogami. Ma prosty czarny k
 
 **Najważniejsza zasada** — gracz ma poznać własnego gladiatora po zmianie statystyk. Rywal ma móc ocenić jego mocne strony po budowie ciała. Zmiana cechy nie powinna losować nowej twarzy, fryzury ani koloru skóry.
 
-## Trzy cechy do pierwszej próby
+## Trzy cechy sylwetki
+
+Te cechy sterują obecnym rysunkiem. [Plan walki](WALKA.md#atrybuty) obejmuje też atak, obronę, kondycję, charyzmę i magię. Ich wpływ na wygląd pozostaje otwarty.
 
 | Cecha | Co gracz powinien zauważyć | Proponowana korzyść w walce |
 | --- | --- | --- |
@@ -67,11 +69,11 @@ Przy ocenie następnej wersji porównaj nowicjusza z akrobatą po zasłonięciu 
 
 W pierwszej próbie warto oddzielić wymiary rysunku od reguł trafienia. Jeśli siła ma zwiększać zasięg, opisz to jawnie w zasadach walki. W przeciwnym razie powiększenie grafiki mogłoby przypadkiem dać dodatkową przewagę.
 
-## Propozycje do rozważenia po pierwszej walce
+## Otwarte pytania o rozwój i wygląd
 
 | System | Możliwy efekt | Pytanie do rozstrzygnięcia |
 | --- | --- | --- |
-| Atak i obrona | Celność, parowanie i pewniejsza garda | Czy osobne cechy wnoszą inne decyzje niż siła, zręczność i wybór akcji? |
+| Atak i obrona | Celność, parowanie i pewniejsza garda | Jak pokazać wpływ obu cech przy porównaniu ciosów? |
 | Kondycja | Pula energii, tempo regeneracji, zadyszka | Kiedy opłaca się odpocząć zamiast zaatakować? |
 | Charyzma | Prowokacje, mimika, reakcja widowni i ceny | Co można uzyskać prowokacją i jak się przed nią bronić? |
 | Magia | Zaklęcia, zmiany wyglądu oczu lub znamiona | Jakie są koszty, ograniczenia i sposoby obrony? |

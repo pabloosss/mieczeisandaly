@@ -6,6 +6,10 @@ Robocza nazwa projektu. Tworzymy własną grę o walkach na arenie. Chcemy, by p
 
 ## Uruchomienie
 
+**[Pobierz Kreator_gladiatora.html](https://github.com/pabloosss/mieczeisandaly/raw/refs/heads/main/Kreator_gladiatora.html)** i otwórz plik w przeglądarce. Wystarczy ten jeden plik. Zawiera grafikę, czcionki i kod. Działa offline.
+
+### Wersja źródłowa
+
 Otwórz lokalnie `kreator/index.html` w aktualnej przeglądarce z włączonym JavaScriptem. Zachowaj wszystkie pliki katalogu obok siebie. Nie potrzeba serwera ani połączenia z internetem. Do pracy nad kreatorem wystarczy katalog `kreator/`. Pozostałe pliki wykonywalne pochodzą z innej gry.
 
 Żeby przygotować wersję w jednym pliku, uruchom w katalogu głównym projektu `python3 kreator/pakuj.py` (Python 3.9 lub nowszy). Skrypt tworzy `Kreator_gladiatora.html`, zawierający również tło i czcionki. W obu wersjach interfejs działa tak samo.
@@ -33,10 +37,11 @@ Przy zainstalowanych Node.js, pakiecie `playwright` i jego przeglądarce Chromiu
 | --- | --- |
 | [Instrukcje dla osób i agentów pracujących nad grą](AGENTS.md) | Jak kontynuować projekt i zapisywać kolejne decyzje |
 | [Gladiator i jego rozwój](docs/GLADIATOR.md) | Wygląd, statystyki, dopasowanie pancerza i pomysły do sprawdzenia |
+| [Zasady walki](docs/WALKA.md) | Ustalenia dotyczące tur, ośmiu atrybutów, energii i dystansu |
 | [Plan prac i otwarte pytania](docs/PLAN.md) | Czego brakuje, w jakiej kolejności to zrobić i jak sprawdzić wynik |
 
 ## Następny cel
 
-Chcemy sprawdzić, jak ten sam zestaw wyposażenia układa się podczas ciosu i bloku na każdej z sylwetek. Gdy sylwetki da się odróżnić w ruchu, można wykorzystać ten model w pierwszym pojedynku.
+Następny etap to [pierwszy pojedynek turowy](docs/WALKA.md). Chcemy sprawdzić, jak ten sam zestaw wyposażenia układa się podczas ciosu i bloku na każdej z sylwetek. W kreatorze działają trzy cechy sylwetki. Do walki planujemy osiem atrybutów, bez drzewka talentów.
 
 Docelowy przebieg rozgrywki do sprawdzenia to stworzenie gladiatora, walka, nagroda, rozwój lub zakup sprzętu i kolejne starcie z trudniejszym rywalem.
